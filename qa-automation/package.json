@@ -9,8 +9,7 @@
     "test:security": "mocha \"security/tests/**/*.spec.js\" --timeout 60000",
     "test:ai-discovery": "node ai-discovery/discover-tests.js",
     "test:load": "k6 run load/k6-suite.js",
-    "generate:report": "node utils/reportMerger.js",
-    "generate:combined-report": "node utils/generateCombinedExcel.js"
+    "generate:report": "node utils/reportMerger.js"
   },
   "dependencies": {
     "appium": "^2.11.0",
