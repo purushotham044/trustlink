@@ -62,7 +62,7 @@ jobs:
 
       - name: Install QA Framework Dependencies
         working-directory: qa-automation
-        run: npm ci
+        run: npm ci || npm install
 
       - name: Execute Appium 2.x Test Suite
         working-directory: qa-automation
@@ -90,7 +90,7 @@ jobs:
 
       - name: Install QA Framework Dependencies
         working-directory: qa-automation
-        run: npm ci
+        run: npm ci || npm install
 
       - name: Execute Selenium Web Test Suite
         working-directory: qa-automation
@@ -118,7 +118,7 @@ jobs:
 
       - name: Install QA Framework Dependencies
         working-directory: qa-automation
-        run: npm ci
+        run: npm ci || npm install
 
       - name: Run AI Autonomous Test Discovery
         working-directory: qa-automation
