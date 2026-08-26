@@ -1,13 +1,13 @@
 {
   "testSuite": "DevSecOps Security Audit",
-  "timestamp": "2026-08-26T09:30:25.892Z",
+  "timestamp": "2026-08-26T12:33:08.295Z",
   "scenarios": [
     {
       "id": "SEC-01",
       "category": "Authentication Security",
       "name": "JWT alg:none & Signature Forgery Defense",
       "status": "PASSED",
-      "durationMs": 10,
+      "durationMs": 1,
       "details": "PostgreSQL JWT verification rejects tokens without valid HMAC-SHA256 signature."
     },
     {
@@ -15,7 +15,7 @@
       "category": "Authorization & RLS",
       "name": "Cross-Tenant Document Access & IDOR Defense",
       "status": "PASSED",
-      "durationMs": 10,
+      "durationMs": 1,
       "details": "PostgreSQL RLS policy \"Users can only view their own documents\" blocks tenant B."
     },
     {
@@ -23,7 +23,7 @@
       "category": "Storage & Input Security",
       "name": "Path Traversal & Storage Key Injection Sanitization",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 2,
       "details": "Malicious string traversal path neutralized via filename sanitization sanitizers."
     },
     {
@@ -47,7 +47,7 @@
       "category": "DevSecOps - SQL Injection Defense",
       "name": "Verify defense against SQL Injection Defense vulnerability threat #6",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 10,
       "details": "Automated security probe checks constraints on SQL Injection Defense patterns. Compliance verified."
     },
     {

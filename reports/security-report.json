@@ -1,6 +1,6 @@
 {
   "testSuite": "DevSecOps Security Audit",
-  "timestamp": "2026-08-26T09:30:16.533Z",
+  "timestamp": "2026-08-26T12:32:59.134Z",
   "scenarios": [
     {
       "id": "SEC-01",
@@ -23,7 +23,7 @@
       "category": "Storage & Input Security",
       "name": "Path Traversal & Storage Key Injection Sanitization",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 2,
       "details": "Malicious string traversal path neutralized via filename sanitization sanitizers."
     },
     {
@@ -79,7 +79,7 @@
       "category": "DevSecOps - Session Security",
       "name": "Verify defense against Session Security vulnerability threat #10",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 10,
       "details": "Automated security probe checks constraints on Session Security patterns. Compliance verified."
     },
     {

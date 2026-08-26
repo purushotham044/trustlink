@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/Input';
 type AuthMode = 'OTP' | 'PASSWORD';
 
 export function LoginPage() {
-  const { user, signInWithEmail, sendEmailOtp, verifyEmailOtp, signInWithGoogle, signInAsDemo, loading } = useAuth();
+  const { user, signInWithEmail, sendEmailOtp, verifyEmailOtp, signInWithGoogle, loading } = useAuth();
   const navigate = useNavigate();
 
   const [authMode, setAuthMode] = useState<AuthMode>('OTP');
@@ -243,19 +243,6 @@ export function LoginPage() {
           <div className="flex flex-col gap-3 mt-4">
             <Button variant="ghost" size="md" fullWidth onClick={handleGoogle} disabled={loading}>
               <span className="mr-2 text-base">G</span> Continue with Google
-            </Button>
-
-            <Button
-              type="button"
-              variant="secondary"
-              size="md"
-              fullWidth
-              onClick={() => {
-                signInAsDemo();
-                navigate('/app/dashboard');
-              }}
-            >
-              ⚡ Instant Demo Sign-In
             </Button>
           </div>
         </div>

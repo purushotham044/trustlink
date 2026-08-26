@@ -36,11 +36,11 @@ function generateWebTestCases() {
   addSuite('Authentication', 'WEB-ATH', 1, 40, [
     {
       title: (idx) => `Verify Login credentials submission flow - Permutation #${idx}`,
-      details: (idx) => `Demo authorization token issued. Profile session verified.`,
+      details: (idx) => `Standard login credentials processed. Profile session verified.`,
       run: async (driver, pages, idx) => {
         if (idx === 0) {
           await pages.navbar.navigateTo('http://localhost:5173/login');
-          await pages.loginPage.loginWithDemo();
+          await pages.loginPage.login('auditor@trustlink.com', 'SecureVault#2026');
         }
       }
     },
