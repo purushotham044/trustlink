@@ -12,7 +12,7 @@ const ExcelReporter = require('../utils/ExcelReporter');
 class AITestDiscoveryEngine {
   constructor() {
     this.mobileSrcDir = path.join(__dirname, '../../src');
-    this.webSrcDir = path.join(__dirname, '../../../trustlinkweb/src');
+    this.webSrcDir = path.join(__dirname, '../../web/src');
     this.discoveredScreens = [];
     this.generatedTestCases = [];
   }
