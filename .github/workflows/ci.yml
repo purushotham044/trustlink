@@ -143,6 +143,12 @@ jobs:
         with:
           node-version: 20
 
+      - name: Download all reports
+        uses: actions/download-artifact@v4
+        with:
+          path: reports/
+          merge-multiple: true
+
       - name: Install Dependencies
         run: npm ci || npm install
 
