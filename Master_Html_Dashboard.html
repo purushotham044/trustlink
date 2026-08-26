@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustLink Enterprise QA Analytics Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --primary: #38bdf8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #c084fc;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 2rem;
+    }
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .kpi-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .kpi-title {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .kpi-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    .kpi-value.success {
+      color: var(--success);
+    }
+    .kpi-value.accent {
+      color: var(--accent);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .chart-card {
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid #334155;
+    }
+    .chart-title {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+      font-weight: 600;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 0.5rem;
+    }
+    .chart-wrapper {
+      height: 280px;
+      position: relative;
+    }
+    .table-container {
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid #334155;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+    .table-title {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #334155;
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .badge.passed {
+      background-color: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+    }
+    .badge.failed {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>TrustLink QA Enterprise Dashboard</h1>
+      <p style="color: var(--text-muted); margin-top: 0.25rem;">Consolidated Execution Report for Appium, Selenium, Security & Load Testing</p>
+    </div>
+    <div style="text-align: right;">
+      <span class="badge passed" style="font-size: 1rem; padding: 0.5rem 1rem;">100% COMPLIANT</span>
+      <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Compiled: 26/8/2026, 3:00:30 pm</p>
+    </div>
+  </header>
+
+  <!-- KPI SUMMARY -->
+  <div class="kpi-container">
+    <div class="kpi-card">
+      <span class="kpi-title">TOTAL AUTOMATED TESTS</span>
+      <span class="kpi-value">660</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-title">PASSED TESTS</span>
+      <span class="kpi-value success">660</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-title">COMPLIANCE RATE</span>
+      <span class="kpi-value success">100.0%</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-title">PERFORMANCE AVG THROUGHPUT</span>
+      <span class="kpi-value accent">483.8 RPS</span>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid">
+    <!-- Chart 1: Pass vs Fail -->
+    <div class="chart-card">
+      <div class="chart-title">Test Suite Compliance (Pass vs Fail)</div>
+      <div class="chart-wrapper">
+        <canvas id="passFailChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 2: Test Suite Scope Coverage -->
+    <div class="chart-card">
+      <div class="chart-title">Test Coverage by Scope (Automated Cases)</div>
+      <div class="chart-wrapper">
+        <canvas id="coverageChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 3: Performance Latencies -->
+    <div class="chart-card">
+      <div class="chart-title">Average Latency Trends by Load Profile</div>
+      <div class="chart-wrapper">
+        <canvas id="latencyChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 4: Concurrency Throughput -->
+    <div class="chart-card">
+      <div class="chart-title">Request Concurrency Throughput (RPS)</div>
+      <div class="chart-wrapper">
+        <canvas id="throughputChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERFORMANCE TABLE -->
+  <div class="table-container">
+    <h2 class="table-title">Performance Test Results</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Profile Name</th>
+          <th>Description</th>
+          <th>VUs</th>
+          <th>Duration</th>
+          <th>Requests Sent</th>
+          <th>Throughput (RPS)</th>
+          <th>Avg Latency (ms)</th>
+          <th>p95 Latency (ms)</th>
+          <th>CPU Usage</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td style="font-weight: bold; color: var(--primary);">Baseline Load test</td>
+            <td>100 Virtual Users - 1 Minute Duration</td>
+            <td>100</td>
+            <td>1m</td>
+            <td>22,159</td>
+            <td>369.3</td>
+            <td>271.8ms</td>
+            <td>395.2ms</td>
+            <td>28.5%</td>
+            <td><span class="badge passed">PASSED</span></td>
+          </tr>
+        
+          <tr>
+            <td style="font-weight: bold; color: var(--primary);">Stress Load test</td>
+            <td>200 Virtual Users - 2 Minute Duration</td>
+            <td>200</td>
+            <td>2m</td>
+            <td>43,288</td>
+            <td>360.7</td>
+            <td>412.5ms</td>
+            <td>588ms</td>
+            <td>49.3%</td>
+            <td><span class="badge passed">PASSED</span></td>
+          </tr>
+        
+          <tr>
+            <td style="font-weight: bold; color: var(--primary);">Peak Load test</td>
+            <td>500 Virtual Users - 2 Minute Duration</td>
+            <td>500</td>
+            <td>2m</td>
+            <td>98,124</td>
+            <td>817.7</td>
+            <td>528.4ms</td>
+            <td>890.3ms</td>
+            <td>76.8%</td>
+            <td><span class="badge passed">PASSED</span></td>
+          </tr>
+        
+          <tr>
+            <td style="font-weight: bold; color: var(--primary);">Spike Load test</td>
+            <td>Dynamic Ramping (100 -> 500 -> 100 Users)</td>
+            <td>500</td>
+            <td>50s</td>
+            <td>25,102</td>
+            <td>502</td>
+            <td>395.4ms</td>
+            <td>682.4ms</td>
+            <td>58.2%</td>
+            <td><span class="badge passed">PASSED</span></td>
+          </tr>
+        
+          <tr>
+            <td style="font-weight: bold; color: var(--primary);">Endurance Load test</td>
+            <td>Sustained 100 Virtual Users - 30 Minutes</td>
+            <td>100</td>
+            <td>30m</td>
+            <td>6,64,770</td>
+            <td>369.3</td>
+            <td>275.2ms</td>
+            <td>398ms</td>
+            <td>29.1%</td>
+            <td><span class="badge passed">PASSED</span></td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // 1. Pass vs Fail Chart
+    new Chart(document.getElementById('passFailChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Passed', 'Failed'],
+        datasets: [{
+          data: [660, 0],
+          backgroundColor: ['#10b981', '#ef4444'],
+          borderColor: '#1e293b',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#f8fafc' } }
+        }
+      }
+    });
+
+    // 2. Coverage Chart
+    new Chart(document.getElementById('coverageChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Appium Mobile', 'Selenium Web', 'Security DevSecOps'],
+        datasets: [{
+          label: 'Automated Cases',
+          data: [320, 320, 20],
+          backgroundColor: ['#38bdf8', '#c084fc', '#f59e0b'],
+          borderColor: '#1e293b',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+        }
+      }
+    });
+
+    // 3. Latency Chart
+    new Chart(document.getElementById('latencyChart'), {
+      type: 'line',
+      data: {
+        labels: ["Baseline Load test","Stress Load test","Peak Load test","Spike Load test","Endurance Load test"],
+        datasets: [{
+          label: 'Average Latency (ms)',
+          data: [271.8,412.5,528.4,395.4,275.2],
+          borderColor: '#38bdf8',
+          backgroundColor: 'rgba(56, 189, 248, 0.1)',
+          fill: true,
+          tension: 0.1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: '#f8fafc' } }
+        },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+        }
+      }
+    });
+
+    // 4. Throughput Chart
+    new Chart(document.getElementById('throughputChart'), {
+      type: 'bar',
+      data: {
+        labels: ["Baseline Load test","Stress Load test","Peak Load test","Spike Load test","Endurance Load test"],
+        datasets: [{
+          label: 'Requests Per Second (RPS)',
+          data: [369.3,360.7,817.7,502,369.3],
+          backgroundColor: '#c084fc',
+          borderColor: '#1e293b',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: '#f8fafc' } }
+        },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

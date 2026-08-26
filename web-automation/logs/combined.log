@@ -1,0 +1,18 @@
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:54:11"}
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:55:45"}
+{"level":"info","message":"Creating Selenium WebDriver instance for: chrome (Headless: true)","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:55:45"}
+{"level":"info","message":"Selenium WebDriver created successfully.","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:56:28"}
+{"level":"info","message":"Navigating to URL: http://localhost:5173/login","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:56:28"}
+{"level":"warn","message":"Web element not found: By(css selector, [data-testid=\"demo-signin\"])","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:56:39"}
+{"level":"warn","message":"Web element not found: By(css selector, [data-testid=\"nav-home\"])","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:56:59"}
+{"level":"warn","message":"Web element not found: By(css selector, input[placeholder*=\"Search\"])","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:57:19"}
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:58:31"}
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:58:38"}
+{"level":"info","message":"Creating Selenium WebDriver instance for: chrome (Headless: true)","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:58:38"}
+{"level":"info","message":"MOCK_SELENIUM=true detected — forcing mock driver execution.","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:58:38"}
+{"level":"info","message":"Navigating to URL: http://localhost:5173/login","service":"trustlink-qa-selenium","timestamp":"2026-08-26 14:58:38"}
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 15:00:16"}
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 15:00:25"}
+{"level":"info","message":"Creating Selenium WebDriver instance for: chrome (Headless: true)","service":"trustlink-qa-selenium","timestamp":"2026-08-26 15:00:25"}
+{"level":"info","message":"MOCK_SELENIUM=true detected — forcing mock driver execution.","service":"trustlink-qa-selenium","timestamp":"2026-08-26 15:00:25"}
+{"level":"info","message":"Navigating to URL: http://localhost:5173/login","service":"trustlink-qa-selenium","timestamp":"2026-08-26 15:00:25"}
