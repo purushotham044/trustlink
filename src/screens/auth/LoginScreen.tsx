@@ -1,8 +1,9 @@
 // ============================================================
-// TrustLink — Professional Login Screen (Executive White & Navy)
+// TrustLink — Executive Login Screen
+// Supports Passwordless Email OTP, Password, and Google OAuth
 // ============================================================
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -23,31 +24,142 @@ interface LoginScreenProps {
   onNavigateToRegister: () => void;
 }
 
-export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
-  const { signInWithEmail, signInWithGoogle, loading } = useAuth();
+type AuthMode = 'PHONE_OTP' | 'EMAIL_OTP' | 'PASSWORD';
 
+export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
+  const {
+    signInWithEmail,
+    sendEmailOtp,
+    verifyEmailOtp,
+    sendPhoneOtp,
+    verifyPhoneOtp,
+    signInWithGoogle,
+    loading,
+  } = useAuth();
+
+  const [authMode, setAuthMode] = useState<AuthMode>('PHONE_OTP');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [otpCode, setOtpCode] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [resendCountdown, setResendCountdown] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  // Countdown timer for OTP resend
+  useEffect(() => {
+    let timer: any;
+    if (resendCountdown > 0) {
+      timer = setInterval(() => {
+        setResendCountdown((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [resendCountdown]);
 
   const formatAuthError = (errString: string): string => {
     const lower = errString.toLowerCase();
     if (lower.includes('invalid login credentials')) {
-      return 'Invalid email or password. Please verify your credentials or create an account.';
+      return 'Invalid email or password. Please verify your credentials or sign in with OTP.';
+    }
+    if (lower.includes('token has expired') || lower.includes('otp expired')) {
+      return 'The verification OTP has expired. Please request a new code.';
+    }
+    if (lower.includes('invalid token') || lower.includes('token is invalid')) {
+      return 'Invalid OTP verification code. Please check the 6-digit code sent to you.';
     }
     if (lower.includes('email not confirmed')) {
-      return 'Email not confirmed. Please check your inbox for the confirmation link before signing in.';
-    }
-    if (lower.includes('failed to fetch') || lower.includes('network') || lower.includes('network request failed')) {
-      return 'Network connection issue. Please check your internet connection and try again.';
+      return 'Email not confirmed. Please check your inbox or sign in with OTP.';
     }
     if (lower.includes('rate limit') || lower.includes('too many requests')) {
-      return 'Too many sign-in attempts. Please wait a moment and try again.';
+      return 'Too many requests. Please wait a moment before requesting another OTP.';
+    }
+    if (lower.includes('phone') && lower.includes('invalid')) {
+      return 'Invalid phone number format. Please include your country code (e.g., +1 for US, +91 for India).';
     }
     return errString;
   };
 
-  const handleEmailLogin = async () => {
+  const handleSendPhoneOtp = async () => {
+    setError(null);
+    setSuccessMessage(null);
+
+    const cleanPhone = phone.trim();
+    if (!cleanPhone) {
+      setError('Please enter your mobile phone number.');
+      return;
+    }
+    if (!cleanPhone.startsWith('+')) {
+      setError('Please include your country code starting with "+" (e.g., +1234567890 or +919876543210).');
+      return;
+    }
+
+    const result = await sendPhoneOtp(cleanPhone);
+    if (result.success) {
+      setOtpSent(true);
+      setResendCountdown(60);
+      setSuccessMessage(`A 6-digit verification code was sent via SMS to ${cleanPhone}`);
+    } else {
+      setError(formatAuthError(result.error ?? 'Failed to send SMS verification code.'));
+    }
+  };
+
+  const handleVerifyPhoneOtp = async () => {
+    setError(null);
+
+    const cleanPhone = phone.trim();
+    const cleanOtp = otpCode.trim();
+
+    if (!cleanOtp) {
+      setError('Please enter the 6-digit verification OTP.');
+      return;
+    }
+
+    const result = await verifyPhoneOtp(cleanPhone, cleanOtp);
+    if (!result.success) {
+      setError(formatAuthError(result.error ?? 'Verification failed. Please check the SMS code.'));
+    }
+  };
+
+  const handleSendEmailOtp = async () => {
+    setError(null);
+    setSuccessMessage(null);
+
+    const cleanEmail = email.trim();
+    if (!cleanEmail) {
+      setError('Please enter your email address to receive an OTP.');
+      return;
+    }
+
+    const result = await sendEmailOtp(cleanEmail);
+    if (result.success) {
+      setOtpSent(true);
+      setResendCountdown(60);
+      setSuccessMessage(`A 6-digit verification code was sent to ${cleanEmail}`);
+    } else {
+      setError(formatAuthError(result.error ?? 'Failed to send verification code.'));
+    }
+  };
+
+  const handleVerifyEmailOtp = async () => {
+    setError(null);
+
+    const cleanEmail = email.trim();
+    const cleanOtp = otpCode.trim();
+
+    if (!cleanOtp) {
+      setError('Please enter the 6-digit verification OTP.');
+      return;
+    }
+
+    const result = await verifyEmailOtp(cleanEmail, cleanOtp);
+    if (!result.success) {
+      setError(formatAuthError(result.error ?? 'Verification failed. Please check the code.'));
+    }
+  };
+
+  const handlePasswordLogin = async () => {
     setError(null);
 
     const cleanEmail = email.trim();
@@ -74,6 +186,13 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
     }
   };
 
+  const resetOtpState = () => {
+    setOtpSent(false);
+    setOtpCode('');
+    setError(null);
+    setSuccessMessage(null);
+  };
+
   return (
     <KeyboardAvoidingView
       style={styles.keyboardView}
@@ -97,37 +216,272 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
         <View style={styles.card}>
           <ErrorBanner message={error} />
 
-          <TextInput
-            label="Email"
-            placeholder="name@company.com"
-            value={email}
-            onChangeText={(text) => {
-              setEmail(text);
-              if (error) setError(null);
-            }}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
+          {successMessage && (
+            <View style={styles.successBanner}>
+              <Feather name="check-circle" size={14} color={COLORS.success} />
+              <Text style={styles.successText}>{successMessage}</Text>
+            </View>
+          )}
 
-          <TextInput
-            label="Password"
-            placeholder="••••••••••••"
-            value={password}
-            onChangeText={(text) => {
-              setPassword(text);
-              if (error) setError(null);
-            }}
-            secureTextEntry
-          />
+          {/* Mode Selector Tabs */}
+          <View style={styles.tabContainer}>
+            <TouchableOpacity
+              style={[styles.tabButton, authMode === 'PHONE_OTP' && styles.tabButtonActive]}
+              onPress={() => {
+                setAuthMode('PHONE_OTP');
+                resetOtpState();
+              }}
+              activeOpacity={0.8}
+            >
+              <Feather
+                name="smartphone"
+                size={13}
+                color={authMode === 'PHONE_OTP' ? COLORS.primary : COLORS.textMuted}
+              />
+              <Text style={[styles.tabText, authMode === 'PHONE_OTP' && styles.tabTextActive]}>
+                SMS OTP
+              </Text>
+            </TouchableOpacity>
 
-          <Button
-            label="Sign In"
-            onPress={handleEmailLogin}
-            loading={loading}
-            fullWidth
-            style={styles.signInButton}
-          />
+            <TouchableOpacity
+              style={[styles.tabButton, authMode === 'EMAIL_OTP' && styles.tabButtonActive]}
+              onPress={() => {
+                setAuthMode('EMAIL_OTP');
+                resetOtpState();
+              }}
+              activeOpacity={0.8}
+            >
+              <Feather
+                name="mail"
+                size={13}
+                color={authMode === 'EMAIL_OTP' ? COLORS.primary : COLORS.textMuted}
+              />
+              <Text style={[styles.tabText, authMode === 'EMAIL_OTP' && styles.tabTextActive]}>
+                Email OTP
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.tabButton, authMode === 'PASSWORD' && styles.tabButtonActive]}
+              onPress={() => {
+                setAuthMode('PASSWORD');
+                resetOtpState();
+              }}
+              activeOpacity={0.8}
+            >
+              <Feather
+                name="key"
+                size={13}
+                color={authMode === 'PASSWORD' ? COLORS.primary : COLORS.textMuted}
+              />
+              <Text style={[styles.tabText, authMode === 'PASSWORD' && styles.tabTextActive]}>
+                Password
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* ── Phone SMS OTP Flow (Twilio) ───────────────────────── */}
+          {authMode === 'PHONE_OTP' && (
+            <View>
+              {!otpSent ? (
+                <>
+                  <TextInput
+                    label="Mobile Phone Number"
+                    placeholder="+1 234 567 8900"
+                    value={phone}
+                    onChangeText={(text) => {
+                      setPhone(text);
+                      if (error) setError(null);
+                    }}
+                    keyboardType="phone-pad"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                  />
+
+                  <Text style={styles.inputHelperText}>
+                    Enter with international country code (e.g. +1, +91, +44)
+                  </Text>
+
+                  <Button
+                    label="Send SMS Code"
+                    onPress={handleSendPhoneOtp}
+                    loading={loading}
+                    fullWidth
+                    style={styles.actionButton}
+                  />
+                </>
+              ) : (
+                <>
+                  <View style={styles.emailPill}>
+                    <Text style={styles.emailPillText} numberOfLines={1}>
+                      Sent to: <Text style={{ fontWeight: TYPOGRAPHY.bold }}>{phone}</Text>
+                    </Text>
+                    <TouchableOpacity onPress={resetOtpState}>
+                      <Text style={styles.changeEmailText}>Change</Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  <TextInput
+                    label="6-Digit SMS Code"
+                    placeholder="123456"
+                    value={otpCode}
+                    onChangeText={(text) => {
+                      setOtpCode(text.replace(/[^0-9]/g, '').slice(0, 6));
+                      if (error) setError(null);
+                    }}
+                    keyboardType="number-pad"
+                    maxLength={6}
+                  />
+
+                  <Button
+                    label="Verify & Access Vault"
+                    onPress={handleVerifyPhoneOtp}
+                    loading={loading}
+                    fullWidth
+                    style={styles.actionButton}
+                  />
+
+                  <TouchableOpacity
+                    style={styles.resendContainer}
+                    onPress={handleSendPhoneOtp}
+                    disabled={resendCountdown > 0 || loading}
+                  >
+                    <Feather
+                      name="refresh-cw"
+                      size={12}
+                      color={resendCountdown > 0 ? COLORS.textMuted : COLORS.primary}
+                    />
+                    <Text
+                      style={[
+                        styles.resendText,
+                        { color: resendCountdown > 0 ? COLORS.textMuted : COLORS.primary },
+                      ]}
+                    >
+                      {resendCountdown > 0 ? `Resend code in ${resendCountdown}s` : 'Resend Code'}
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              )}
+            </View>
+          )}
+
+          {/* ── Email OTP Flow ─────────────────────────────────── */}
+          {authMode === 'EMAIL_OTP' && (
+            <View>
+              {!otpSent ? (
+                <>
+                  <TextInput
+                    label="Work Email"
+                    placeholder="name@company.com"
+                    value={email}
+                    onChangeText={(text) => {
+                      setEmail(text);
+                      if (error) setError(null);
+                    }}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                  />
+
+                  <Button
+                    label="Send Verification Code"
+                    onPress={handleSendEmailOtp}
+                    loading={loading}
+                    fullWidth
+                    style={styles.actionButton}
+                  />
+                </>
+              ) : (
+                <>
+                  <View style={styles.emailPill}>
+                    <Text style={styles.emailPillText} numberOfLines={1}>
+                      Sent to: <Text style={{ fontWeight: TYPOGRAPHY.bold }}>{email}</Text>
+                    </Text>
+                    <TouchableOpacity onPress={resetOtpState}>
+                      <Text style={styles.changeEmailText}>Change</Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  <TextInput
+                    label="6-Digit Verification Code"
+                    placeholder="123456"
+                    value={otpCode}
+                    onChangeText={(text) => {
+                      setOtpCode(text.replace(/[^0-9]/g, '').slice(0, 6));
+                      if (error) setError(null);
+                    }}
+                    keyboardType="number-pad"
+                    maxLength={6}
+                  />
+
+                  <Button
+                    label="Verify & Access Vault"
+                    onPress={handleVerifyEmailOtp}
+                    loading={loading}
+                    fullWidth
+                    style={styles.actionButton}
+                  />
+
+                  <TouchableOpacity
+                    style={styles.resendContainer}
+                    onPress={handleSendEmailOtp}
+                    disabled={resendCountdown > 0 || loading}
+                  >
+                    <Feather
+                      name="refresh-cw"
+                      size={12}
+                      color={resendCountdown > 0 ? COLORS.textMuted : COLORS.primary}
+                    />
+                    <Text
+                      style={[
+                        styles.resendText,
+                        { color: resendCountdown > 0 ? COLORS.textMuted : COLORS.primary },
+                      ]}
+                    >
+                      {resendCountdown > 0 ? `Resend code in ${resendCountdown}s` : 'Resend Code'}
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              )}
+            </View>
+          )}
+
+          {/* ── Password Flow ─────────────────────────────────── */}
+          {authMode === 'PASSWORD' && (
+            <View>
+              <TextInput
+                label="Email"
+                placeholder="name@company.com"
+                value={email}
+                onChangeText={(text) => {
+                  setEmail(text);
+                  if (error) setError(null);
+                }}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+              />
+
+              <TextInput
+                label="Password"
+                placeholder="••••••••••••"
+                value={password}
+                onChangeText={(text) => {
+                  setPassword(text);
+                  if (error) setError(null);
+                }}
+                secureTextEntry
+              />
+
+              <Button
+                label="Sign In with Password"
+                onPress={handlePasswordLogin}
+                loading={loading}
+                fullWidth
+                style={styles.actionButton}
+              />
+            </View>
+          )}
 
           {/* Divider */}
           <View style={styles.divider}>
@@ -150,7 +504,7 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Text style={styles.footerText}>Don't have an account? </Text>
+          <Text style={styles.footerText}>New to TrustLink? </Text>
           <TouchableOpacity onPress={onNavigateToRegister}>
             <Text style={styles.footerLink}>Create Account</Text>
           </TouchableOpacity>
@@ -160,7 +514,7 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
         <View style={styles.securityNote}>
           <Feather name="lock" size={12} color={COLORS.textMuted} />
           <Text style={styles.securityText}>
-            Protected by PostgreSQL RLS & Device SecureStore
+            Protected by PostgreSQL RLS & Secure Supabase Auth
           </Text>
         </View>
       </ScrollView>
@@ -225,8 +579,100 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 2,
   },
-  signInButton: {
+  tabContainer: {
+    flexDirection: 'row',
+    backgroundColor: COLORS.surfaceElevated,
+    borderRadius: RADIUS.lg,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 3,
+    marginBottom: SPACING.lg,
+  },
+  tabButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 8,
+    borderRadius: RADIUS.md,
+  },
+  tabButtonActive: {
+    backgroundColor: COLORS.surface,
+    shadowColor: 'rgba(0,0,0,0.08)',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 1,
+    shadowRadius: 2,
+    elevation: 1,
+  },
+  tabText: {
+    fontSize: 12,
+    fontWeight: TYPOGRAPHY.medium,
+    color: COLORS.textMuted,
+  },
+  tabTextActive: {
+    color: COLORS.primary,
+    fontWeight: TYPOGRAPHY.bold,
+  },
+  actionButton: {
     marginTop: SPACING.xs,
+  },
+  inputHelperText: {
+    fontSize: 11,
+    color: COLORS.textMuted,
+    marginTop: -SPACING.sm,
+    marginBottom: SPACING.md,
+  },
+  successBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(16, 185, 129, 0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(16, 185, 129, 0.25)',
+    padding: SPACING.sm,
+    borderRadius: RADIUS.md,
+    marginBottom: SPACING.md,
+  },
+  successText: {
+    fontSize: 12,
+    color: COLORS.success,
+    flex: 1,
+  },
+  emailPill: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: COLORS.surfaceElevated,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    marginBottom: SPACING.md,
+  },
+  emailPillText: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    flex: 1,
+  },
+  changeEmailText: {
+    fontSize: 12,
+    color: COLORS.primary,
+    fontWeight: TYPOGRAPHY.bold,
+    marginLeft: SPACING.sm,
+  },
+  resendContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    marginTop: SPACING.md,
+    paddingVertical: 4,
+  },
+  resendText: {
+    fontSize: 12,
+    fontWeight: TYPOGRAPHY.semibold,
   },
   divider: {
     flexDirection: 'row',

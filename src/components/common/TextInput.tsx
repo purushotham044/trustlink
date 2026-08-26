@@ -29,6 +29,7 @@ interface TextInputProps {
   disabled?: boolean;
   multiline?: boolean;
   numberOfLines?: number;
+  maxLength?: number;
   style?: ViewStyle;
 }
 
@@ -45,6 +46,7 @@ export function TextInput({
   disabled = false,
   multiline = false,
   numberOfLines = 1,
+  maxLength,
   style,
 }: TextInputProps) {
   const [showPassword, setShowPassword] = useState(false);
@@ -73,6 +75,7 @@ export function TextInput({
           editable={!disabled}
           multiline={multiline}
           numberOfLines={multiline ? numberOfLines : 1}
+          maxLength={maxLength}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           selectionColor={COLORS.primary}

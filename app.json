@@ -23,7 +23,10 @@
               "scheme": "trustlink"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -44,7 +47,7 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "YOUR_EAS_PROJECT_ID"
+        "projectId": "3d0625c0-7c46-4cbb-be2e-30846472367b"
       }
     }
   }

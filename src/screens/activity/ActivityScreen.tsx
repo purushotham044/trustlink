@@ -322,7 +322,7 @@ export function ActivityScreen() {
   const categories: { key: AuditCategory; label: string; icon: any }[] = [
     { key: 'ALL', label: 'All Activity', icon: 'list' },
     { key: 'BLOCKCHAIN', label: 'Sepolia Proofs', icon: 'link' },
-    { key: 'INTEGRITY', label: 'Verifications', icon: 'shield-check' },
+    { key: 'INTEGRITY', label: 'Verifications', icon: 'shield' },
     { key: 'FILES', label: 'Vault Files', icon: 'folder' },
   ];
 

@@ -4,7 +4,7 @@
 // All auth flows through Supabase Auth.
 // No custom password management.
 // No manual JWT handling.
-// Google OAuth via Supabase + expo-web-browser.
+// Passwordless OTP Authentication, Email & Password, Google OAuth.
 // Automatically records user security audit logs to PostgreSQL.
 // ============================================================
 
@@ -40,7 +40,96 @@ async function logAuthAudit(action: 'USER_LOGIN' | 'USER_LOGOUT' | 'USER_REGISTE
   }
 }
 
-// ── Email Authentication ──────────────────────────────────────
+// ── OTP Authentication (Passwordless) ──────────────────────────
+
+/**
+ * Sends a 6-digit OTP code to the given email address.
+ */
+export async function sendEmailOtp(email: string): Promise<AuthResult> {
+  const cleanEmail = email.trim().toLowerCase();
+  const { error } = await supabase.auth.signInWithOtp({
+    email: cleanEmail,
+    options: {
+      shouldCreateUser: true,
+    },
+  });
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  return { success: true };
+}
+
+/**
+ * Verifies a 6-digit email OTP code and establishes an authenticated session.
+ */
+export async function verifyEmailOtp(email: string, token: string): Promise<AuthResult> {
+  const cleanEmail = email.trim().toLowerCase();
+  const cleanToken = token.trim();
+
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: cleanEmail,
+    token: cleanToken,
+    type: 'email',
+  });
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  if (data?.user?.id) {
+    await logAuthAudit('USER_LOGIN', data.user.id, { method: 'email_otp', email: cleanEmail });
+  }
+
+  return { success: true };
+}
+
+/**
+ * Sends a 6-digit OTP code via Twilio SMS to the given phone number.
+ * Phone number must be in international E.164 format (e.g., +919876543210, +12025550123).
+ */
+export async function sendPhoneOtp(phone: string): Promise<AuthResult> {
+  const cleanPhone = phone.trim();
+  const { error } = await supabase.auth.signInWithOtp({
+    phone: cleanPhone,
+    options: {
+      shouldCreateUser: true,
+    },
+  });
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  return { success: true };
+}
+
+/**
+ * Verifies a 6-digit SMS OTP code sent via Twilio and establishes an authenticated session.
+ */
+export async function verifyPhoneOtp(phone: string, token: string): Promise<AuthResult> {
+  const cleanPhone = phone.trim();
+  const cleanToken = token.trim();
+
+  const { data, error } = await supabase.auth.verifyOtp({
+    phone: cleanPhone,
+    token: cleanToken,
+    type: 'sms',
+  });
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  if (data?.user?.id) {
+    await logAuthAudit('USER_LOGIN', data.user.id, { method: 'phone_otp', phone: cleanPhone });
+  }
+
+  return { success: true };
+}
+
+// ── Email & Password Authentication ───────────────────────────
 
 /**
  * Register a new user with email and password.

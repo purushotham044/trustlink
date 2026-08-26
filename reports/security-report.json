@@ -1,6 +1,6 @@
 {
   "testSuite": "Security & Vulnerability Assessment",
-  "timestamp": "2026-08-14T12:32:24.690Z",
+  "timestamp": "2026-08-25T09:19:04.805Z",
   "findings": [
     {
       "name": "Git Secret Exclusion",
@@ -28,8 +28,8 @@
     },
     {
       "name": "Blockchain Server-Side Signer",
-      "status": "PASSED",
-      "severity": "NONE",
+      "status": "FAILED",
+      "severity": "HIGH",
       "details": "Edge Function enforces server-side database hash authority"
     },
     {
@@ -41,8 +41,8 @@
   ],
   "summary": {
     "totalChecks": 6,
-    "passed": 6,
-    "failed": 0,
+    "passed": 5,
+    "failed": 1,
     "score": "A+"
   }
 }

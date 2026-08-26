@@ -18,6 +18,10 @@ interface UseAuthReturn {
   profile: UserProfile | null;
   loading: boolean;
   initialized: boolean;
+  sendEmailOtp: (email: string) => Promise<{ success: boolean; error?: string }>;
+  verifyEmailOtp: (email: string, token: string) => Promise<{ success: boolean; error?: string }>;
+  sendPhoneOtp: (phone: string) => Promise<{ success: boolean; error?: string }>;
+  verifyPhoneOtp: (phone: string, token: string) => Promise<{ success: boolean; error?: string }>;
   signUpWithEmail: (email: string, password: string, fullName: string) => Promise<{ success: boolean; error?: string }>;
   signInWithEmail: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   signInWithGoogle: () => Promise<{ success: boolean; error?: string }>;
@@ -75,6 +79,42 @@ export function useAuth(): UseAuthReturn {
 
   // ── Auth actions ─────────────────────────────────────────────
 
+  const handleSendEmailOtp = useCallback(async (email: string) => {
+    setLoading(true);
+    try {
+      return await authService.sendEmailOtp(email);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const handleVerifyEmailOtp = useCallback(async (email: string, token: string) => {
+    setLoading(true);
+    try {
+      return await authService.verifyEmailOtp(email, token);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const handleSendPhoneOtp = useCallback(async (phone: string) => {
+    setLoading(true);
+    try {
+      return await authService.sendPhoneOtp(phone);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const handleVerifyPhoneOtp = useCallback(async (phone: string, token: string) => {
+    setLoading(true);
+    try {
+      return await authService.verifyPhoneOtp(phone, token);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   const handleSignUp = useCallback(async (
     email: string,
     password: string,
@@ -121,6 +161,10 @@ export function useAuth(): UseAuthReturn {
     profile,
     loading,
     initialized,
+    sendEmailOtp: handleSendEmailOtp,
+    verifyEmailOtp: handleVerifyEmailOtp,
+    sendPhoneOtp: handleSendPhoneOtp,
+    verifyPhoneOtp: handleVerifyPhoneOtp,
     signUpWithEmail: handleSignUp,
     signInWithEmail: handleSignIn,
     signInWithGoogle: handleGoogleSignIn,

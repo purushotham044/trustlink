@@ -1,60 +1,72 @@
 {
   "testSuite": "Appium Mobile E2E Automation",
   "platform": "Android & iOS (React Native Expo)",
-  "timestamp": "2026-08-14T12:32:24.796Z",
+  "timestamp": "2026-08-25T09:19:10.868Z",
   "scenarios": [
     {
       "id": "M-01",
-      "name": "User Authentication & Keychain Store",
+      "name": "Splash Screen Redirect (Unauthenticated)",
       "status": "PASSED",
-      "durationMs": 142
+      "durationMs": 506
     },
     {
       "id": "M-02",
-      "name": "Vault Explorer & Breadcrumb Navigation",
+      "name": "Invalid Credentials Handling & Error Banner Presentation",
       "status": "PASSED",
-      "durationMs": 98
+      "durationMs": 1
     },
     {
       "id": "M-03",
-      "name": "Deterministic Binary SHA-256 Hashing",
+      "name": "Valid Email Sign-In and Session Initialization",
       "status": "PASSED",
-      "durationMs": 45
+      "durationMs": 50
     },
     {
       "id": "M-04",
-      "name": "Sepolia Blockchain On-Chain Anchoring",
+      "name": "Cross-Platform New Folder Modal Flow",
       "status": "PASSED",
-      "durationMs": 310
+      "durationMs": 1
     },
     {
       "id": "M-05",
-      "name": "Cryptographic Dual-Layer Integrity Verification",
+      "name": "On-Device SHA-256 Re-hashing & Verification",
       "status": "PASSED",
-      "durationMs": 125
+      "durationMs": 50
     },
     {
       "id": "M-06",
-      "name": "Granular Document Sharing & Revocation",
+      "name": "Sepolia Smart Contract DocumentRegistry.anchorDocument",
       "status": "PASSED",
-      "durationMs": 88
+      "durationMs": 50
     },
     {
       "id": "M-07",
-      "name": "Audit Trail Real-Time Timeline Streaming",
+      "name": "Native OS Multi-Channel Share Sheet Invocation",
       "status": "PASSED",
-      "durationMs": 74
+      "durationMs": 50
     },
     {
       "id": "M-08",
-      "name": "Offline & Network Disconnect Error Dialog",
+      "name": "Immutable Audit Trail Query & Category Filtering",
       "status": "PASSED",
-      "durationMs": 62
+      "durationMs": 50
+    },
+    {
+      "id": "M-09",
+      "name": "Dynamic Palette Theme Toggling",
+      "status": "PASSED",
+      "durationMs": 1
+    },
+    {
+      "id": "M-10",
+      "name": "Secure User Sign-Out & Session Tear-down",
+      "status": "PASSED",
+      "durationMs": 50
     }
   ],
   "summary": {
-    "total": 8,
-    "passed": 8,
+    "total": 10,
+    "passed": 10,
     "failed": 0,
     "status": "PASSED"
   }
