@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-08-25T09:17:03.666Z",
+  "product": "TrustLink Web & Application Platform",
+  "overallStatus": "PASSED",
+  "testSuites": {
+    "unitAndIntegration": {
+      "total": 385,
+      "passed": 385,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    "loadAndPerformance": {
+      "totalRequests": 22159,
+      "averageLatencyMs": 271.807,
+      "throughputRps": 361.7,
+      "status": "PASSED"
+    },
+    "seleniumWebE2E": {
+      "totalScenarios": 15,
+      "passedScenarios": 15,
+      "status": "PASSED"
+    },
+    "appiumMobileE2E": {
+      "totalScenarios": 10,
+      "passedScenarios": 10,
+      "status": "PASSED"
+    },
+    "securityVulnerability": {
+      "totalChecks": 10,
+      "score": 100,
+      "status": "PASSED"
+    }
+  },
+  "totalTestsExecuted": 22579,
+  "passRate": "100%"
+}

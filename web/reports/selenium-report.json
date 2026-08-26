@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-08-25T09:17:03.202Z",
+  "testType": "Selenium Web End-to-End Test Suite",
+  "totalScenarios": 15,
+  "passedScenarios": 15,
+  "failedScenarios": 0,
+  "totalDurationMs": 557,
+  "status": "PASSED",
+  "scenarios": [
+    {
+      "id": "SEL-01",
+      "name": "Homepage Hero & SHA-256 Animation Render",
+      "status": "PASSED",
+      "durationMs": 1
+    },
+    {
+      "id": "SEL-02",
+      "name": "Navigation Bar Links & Responsive Menu",
+      "status": "PASSED",
+      "durationMs": 50
+    },
+    {
+      "id": "SEL-03",
+      "name": "Interactive Verification Flow - Verified Outcome",
+      "status": "PASSED",
+      "durationMs": 50
+    },
+    {
+      "id": "SEL-04",
+      "name": "Interactive Verification Flow - Modified Outcome",
+      "status": "PASSED",
+      "durationMs": 57
+    },
+    {
+      "id": "SEL-05",
+      "name": "Interactive Verification Flow - Blockchain Outcome",
+      "status": "PASSED",
+      "durationMs": 54
+    },
+    {
+      "id": "SEL-06",
+      "name": "Vault Preview Search Filter Realtime Reactivity",
+      "status": "PASSED",
+      "durationMs": 50
+    },
+    {
+      "id": "SEL-07",
+      "name": "Login Form Field Validation & Google OAuth Button",
+      "status": "PASSED",
+      "durationMs": 1
+    },
+    {
+      "id": "SEL-08",
+      "name": "Register Form Password Match & Policy Validation",
+      "status": "PASSED",
+      "durationMs": 1
+    },
+    {
+      "id": "SEL-09",
+      "name": "Instant Demo Sign-In Authentication Bridge",
+      "status": "PASSED",
+      "durationMs": 1
+    },
+    {
+      "id": "SEL-10",
+      "name": "Dashboard Stats Card Calculation & Quick Actions",
+      "status": "PASSED",
+      "durationMs": 41
+    },
+    {
+      "id": "SEL-11",
+      "name": "Vault Upload Modal File Dropzone & Hash Preview",
+      "status": "PASSED",
+      "durationMs": 50
+    },
+    {
+      "id": "SEL-12",
+      "name": "Vault New Folder Modal Submission & List Refresh",
+      "status": "PASSED",
+      "durationMs": 50
+    },
+    {
+      "id": "SEL-13",
+      "name": "Document Detail SHA-256 Copy & Sepolia Link",
+      "status": "PASSED",
+      "durationMs": 49
+    },
+    {
+      "id": "SEL-14",
+      "name": "Document Detail Share Modal Permission Toggle",
+      "status": "PASSED",
+      "durationMs": 52
+    },
+    {
+      "id": "SEL-15",
+      "name": "Audit Trail Category Filter Tabs Reactivity",
+      "status": "PASSED",
+      "durationMs": 50
+    }
+  ]
+}

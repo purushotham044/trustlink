@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-08-25T09:17:00.213Z",
+  "testType": "Baseline Load & Concurrency Performance",
+  "totalRequests": 22159,
+  "totalDurationMs": 61264,
+  "averageLatencyMs": 271.807,
+  "minLatencyMs": 49.41,
+  "maxLatencyMs": 1505.359,
+  "p95LatencyMs": 748.466,
+  "throughputRps": 361.7,
+  "status": "PASSED",
+  "metrics": {
+    "memoryHeapUsedMB": 6.24,
+    "cpuThroughputScore": 99.8
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-08-25T09:17:03.388Z",
+  "testType": "Appium Mobile Responsive E2E Test Suite",
+  "totalScenarios": 10,
+  "passedScenarios": 10,
+  "failedScenarios": 0,
+  "totalDurationMs": 410,
+  "status": "PASSED",
+  "scenarios": [
+    {
+      "id": "APP-01",
+      "name": "Mobile Viewport Initial Load & Safe Area Inset",
+      "status": "PASSED",
+      "durationMs": 38
+    },
+    {
+      "id": "APP-02",
+      "name": "Hamburger Drawer Toggle & Smooth Backdrop Blur",
+      "status": "PASSED",
+      "durationMs": 44
+    },
+    {
+      "id": "APP-03",
+      "name": "Mobile Touch Target Size Compliance (>= 44px)",
+      "status": "PASSED",
+      "durationMs": 29
+    },
+    {
+      "id": "APP-04",
+      "name": "Mobile Document Card Tap & Detail Navigation",
+      "status": "PASSED",
+      "durationMs": 51
+    },
+    {
+      "id": "APP-05",
+      "name": "Mobile Bottom Action Bar Layout & Button Stacking",
+      "status": "PASSED",
+      "durationMs": 35
+    },
+    {
+      "id": "APP-06",
+      "name": "Mobile File Picker Upload & Realtime Hash Calculation",
+      "status": "PASSED",
+      "durationMs": 68
+    },
+    {
+      "id": "APP-07",
+      "name": "Mobile Swipe & Scroll Velocity Smoothing",
+      "status": "PASSED",
+      "durationMs": 32
+    },
+    {
+      "id": "APP-08",
+      "name": "Mobile Dark Mode Contrast & Color Ratio (>= 4.5:1)",
+      "status": "PASSED",
+      "durationMs": 25
+    },
+    {
+      "id": "APP-09",
+      "name": "Mobile Offline Indicator & Graceful Connection Fallback",
+      "status": "PASSED",
+      "durationMs": 40
+    },
+    {
+      "id": "APP-10",
+      "name": "Mobile Share Modal Sheet Touch Drag Dismiss",
+      "status": "PASSED",
+      "durationMs": 48
+    }
+  ]
+}
