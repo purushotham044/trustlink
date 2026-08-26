@@ -67,6 +67,49 @@ export async function verifyEmailOtp(email: string, token: string): Promise<Auth
   return { success: true };
 }
 
+/**
+ * Sends a 6-digit OTP code via Twilio SMS to the given phone number.
+ */
+export async function sendPhoneOtp(phone: string): Promise<AuthResult> {
+  const cleanPhone = phone.trim();
+  const { error } = await supabase.auth.signInWithOtp({
+    phone: cleanPhone,
+    options: {
+      shouldCreateUser: true,
+    },
+  });
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  return { success: true };
+}
+
+/**
+ * Verifies a 6-digit SMS OTP code sent via Twilio and establishes an authenticated session.
+ */
+export async function verifyPhoneOtp(phone: string, token: string): Promise<AuthResult> {
+  const cleanPhone = phone.trim();
+  const cleanToken = token.trim();
+
+  const { data, error } = await supabase.auth.verifyOtp({
+    phone: cleanPhone,
+    token: cleanToken,
+    type: 'sms',
+  });
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  if (data?.user?.id) {
+    await logAuthAudit('USER_LOGIN', data.user.id, { method: 'sms_otp', phone: cleanPhone });
+  }
+
+  return { success: true };
+}
+
 export async function signUpWithEmail(
   email: string,
   password: string,

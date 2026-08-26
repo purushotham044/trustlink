@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/Input';
 type AuthMode = 'OTP' | 'PASSWORD';
 
 export function LoginPage() {
-  const { user, signInWithEmail, sendEmailOtp, verifyEmailOtp, signInWithGoogle, loading } = useAuth();
+  const { user, signInWithEmail, sendEmailOtp, verifyEmailOtp, sendPhoneOtp, verifyPhoneOtp, signInWithGoogle, loading } = useAuth();
   const navigate = useNavigate();
 
   const [authMode, setAuthMode] = useState<AuthMode>('OTP');
@@ -20,6 +20,8 @@ export function LoginPage() {
   const [showPwd, setShowPwd] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [otpType, setOtpType] = useState<'email' | 'phone'>('email');
+  const [phone, setPhone] = useState('');
 
   useEffect(() => {
     if (user) {
@@ -42,16 +44,31 @@ export function LoginPage() {
     setError(null);
     setSuccessMessage(null);
 
-    const cleanEmail = email.trim();
-    if (!cleanEmail) return setError('Please enter your email address.');
+    if (otpType === 'email') {
+      const cleanEmail = email.trim();
+      if (!cleanEmail) return setError('Please enter your email address.');
 
-    const result = await sendEmailOtp(cleanEmail);
-    if (result.success) {
-      setOtpSent(true);
-      setResendCountdown(60);
-      setSuccessMessage(`A 6-digit verification code was sent to ${cleanEmail}`);
+      const result = await sendEmailOtp(cleanEmail);
+      if (result.success) {
+        setOtpSent(true);
+        setResendCountdown(60);
+        setSuccessMessage(`A 6-digit verification code was sent to ${cleanEmail}`);
+      } else {
+        setError(result.error ?? 'Failed to send OTP code.');
+      }
     } else {
-      setError(result.error ?? 'Failed to send OTP code.');
+      const cleanPhone = phone.trim();
+      if (!cleanPhone) return setError('Please enter your phone number.');
+      if (!cleanPhone.startsWith('+')) return setError('Phone number must start with + followed by country code (e.g., +12025550123).');
+
+      const result = await sendPhoneOtp(cleanPhone);
+      if (result.success) {
+        setOtpSent(true);
+        setResendCountdown(60);
+        setSuccessMessage(`A 6-digit verification code was sent to ${cleanPhone}`);
+      } else {
+        setError(result.error ?? 'Failed to send SMS OTP code.');
+      }
     }
   };
 
@@ -59,12 +76,18 @@ export function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    const cleanEmail = email.trim();
     const cleanOtp = otpCode.trim();
-
     if (!cleanOtp) return setError('Please enter the 6-digit verification code.');
 
-    const result = await verifyEmailOtp(cleanEmail, cleanOtp);
+    let result;
+    if (otpType === 'email') {
+      const cleanEmail = email.trim();
+      result = await verifyEmailOtp(cleanEmail, cleanOtp);
+    } else {
+      const cleanPhone = phone.trim();
+      result = await verifyPhoneOtp(cleanPhone, cleanOtp);
+    }
+
     if (result.success) {
       navigate('/app/dashboard');
     } else {
@@ -162,15 +185,44 @@ export function LoginPage() {
           {authMode === 'OTP' ? (
             <div>
               {!otpSent ? (
-                <form onSubmit={handleSendOtp} className="flex flex-col gap-5">
-                  <Input
-                    label="Work Email"
-                    type="email"
-                    placeholder="name@company.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    autoComplete="email"
-                  />
+                <form onSubmit={handleSendOtp} className="flex flex-col gap-4">
+                  {/* OTP Type Selector */}
+                  <div className="flex bg-[#0A0E1A] p-0.5 rounded-lg border border-[#1E293B] mb-2 w-fit">
+                    <button
+                      type="button"
+                      onClick={() => { setOtpType('email'); setError(null); }}
+                      className={`px-3 py-1.5 text-[11px] font-medium rounded-md transition ${otpType === 'email' ? 'bg-[#111827] text-[#00D4FF]' : 'text-[#64748B] hover:text-[#94A3B8]'}`}
+                    >
+                      Email OTP
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setOtpType('phone'); setError(null); }}
+                      className={`px-3 py-1.5 text-[11px] font-medium rounded-md transition ${otpType === 'phone' ? 'bg-[#111827] text-[#00D4FF]' : 'text-[#64748B] hover:text-[#94A3B8]'}`}
+                    >
+                      SMS (Twilio)
+                    </button>
+                  </div>
+
+                  {otpType === 'email' ? (
+                    <Input
+                      label="Work Email"
+                      type="email"
+                      placeholder="name@company.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      autoComplete="email"
+                    />
+                  ) : (
+                    <Input
+                      label="Work Phone (E.164 format)"
+                      type="tel"
+                      placeholder="+12025550123"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      autoComplete="tel"
+                    />
+                  )}
                   <Button type="submit" variant="primary" size="lg" loading={loading} fullWidth>
                     Send 6-Digit Code
                   </Button>
@@ -178,7 +230,7 @@ export function LoginPage() {
               ) : (
                 <form onSubmit={handleVerifyOtp} className="flex flex-col gap-4">
                   <div className="flex items-center justify-between bg-[#0A0E1A] p-3 rounded-xl border border-[#1E293B] text-xs">
-                    <span className="text-[#94A3B8] truncate max-w-[220px]">Sent to: <strong className="text-white">{email}</strong></span>
+                    <span className="text-[#94A3B8] truncate max-w-[220px]">Sent to: <strong className="text-white">{otpType === 'email' ? email : phone}</strong></span>
                     <button
                       type="button"
                       onClick={() => {

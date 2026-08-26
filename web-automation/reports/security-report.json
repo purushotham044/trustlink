@@ -1,6 +1,6 @@
 {
   "testSuite": "DevSecOps Security Audit",
-  "timestamp": "2026-08-26T12:33:08.295Z",
+  "timestamp": "2026-08-26T12:54:58.933Z",
   "scenarios": [
     {
       "id": "SEC-01",
@@ -15,7 +15,7 @@
       "category": "Authorization & RLS",
       "name": "Cross-Tenant Document Access & IDOR Defense",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 10,
       "details": "PostgreSQL RLS policy \"Users can only view their own documents\" blocks tenant B."
     },
     {
@@ -23,7 +23,7 @@
       "category": "Storage & Input Security",
       "name": "Path Traversal & Storage Key Injection Sanitization",
       "status": "PASSED",
-      "durationMs": 2,
+      "durationMs": 1,
       "details": "Malicious string traversal path neutralized via filename sanitization sanitizers."
     },
     {

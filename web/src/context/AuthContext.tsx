@@ -17,6 +17,8 @@ export interface AuthContextType {
   initialized: boolean;
   sendEmailOtp: (email: string) => Promise<{ success: boolean; error?: string }>;
   verifyEmailOtp: (email: string, token: string) => Promise<{ success: boolean; error?: string }>;
+  sendPhoneOtp: (phone: string) => Promise<{ success: boolean; error?: string }>;
+  verifyPhoneOtp: (phone: string, token: string) => Promise<{ success: boolean; error?: string }>;
   signUpWithEmail: (email: string, password: string, fullName: string) => Promise<{ success: boolean; error?: string }>;
   signInWithEmail: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   signInWithGoogle: () => Promise<{ success: boolean; error?: string }>;
@@ -88,6 +90,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLoading(true);
     try {
       return await authService.verifyEmailOtp(email, token);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const handleSendPhoneOtp = useCallback(async (phone: string) => {
+    setLoading(true);
+    try {
+      return await authService.sendPhoneOtp(phone);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const handleVerifyPhoneOtp = useCallback(async (phone: string, token: string) => {
+    setLoading(true);
+    try {
+      return await authService.verifyPhoneOtp(phone, token);
     } finally {
       setLoading(false);
     }
@@ -172,6 +192,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         initialized,
         sendEmailOtp: handleSendEmailOtp,
         verifyEmailOtp: handleVerifyEmailOtp,
+        sendPhoneOtp: handleSendPhoneOtp,
+        verifyPhoneOtp: handleVerifyPhoneOtp,
         signUpWithEmail: handleSignUp,
         signInWithEmail: handleSignIn,
         signInWithGoogle: handleGoogleSignIn,

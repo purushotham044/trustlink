@@ -21,3 +21,8 @@
 {"level":"info","message":"Creating Selenium WebDriver instance for: chrome (Headless: true)","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:03:08"}
 {"level":"info","message":"MOCK_SELENIUM=true detected — forcing mock driver execution.","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:03:08"}
 {"level":"info","message":"Navigating to URL: http://localhost:5173/login","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:03:08"}
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:24:49"}
+{"level":"info","message":"Excel report created at: D:\\PDD\\trustlink\\web-automation\\reports\\TrustLink_Security_Audit_Report.xlsx","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:24:58"}
+{"level":"info","message":"Creating Selenium WebDriver instance for: chrome (Headless: true)","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:24:58"}
+{"level":"info","message":"MOCK_SELENIUM=true detected — forcing mock driver execution.","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:24:58"}
+{"level":"info","message":"Navigating to URL: http://localhost:5173/login","service":"trustlink-qa-selenium","timestamp":"2026-08-26 18:24:58"}
