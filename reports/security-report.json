@@ -1,13 +1,13 @@
 {
   "testSuite": "DevSecOps Security Audit",
-  "timestamp": "2026-08-26T12:54:49.593Z",
+  "timestamp": "2026-08-27T08:31:06.358Z",
   "scenarios": [
     {
       "id": "SEC-01",
       "category": "Authentication Security",
       "name": "JWT alg:none & Signature Forgery Defense",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 10,
       "details": "PostgreSQL JWT verification rejects tokens without valid HMAC-SHA256 signature."
     },
     {

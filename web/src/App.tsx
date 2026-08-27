@@ -16,6 +16,7 @@ import { HowItWorksPage } from '@/pages/HowItWorksPage';
 import { VerificationPage } from '@/pages/VerificationPage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
+import { SharingPage } from '@/pages/SharingPage';
 
 // Auth Pages
 import { LoginPage } from '@/pages/auth/LoginPage';
@@ -41,6 +42,7 @@ export function App() {
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/verify" element={<VerificationPage />} />
+          <Route path="/sharing" element={<SharingPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
 

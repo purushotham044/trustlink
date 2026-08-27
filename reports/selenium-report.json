@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-08-26T12:55:01.962Z",
+  "timestamp": "2026-08-27T08:31:17.443Z",
   "testType": "Selenium Web End-to-End Test Suite",
   "totalScenarios": 320,
   "passedScenarios": 320,
   "failedScenarios": 0,
-  "totalDurationMs": 8194,
+  "totalDurationMs": 7805,
   "status": "PASSED",
   "scenarios": [
     {
@@ -44,7 +44,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #5",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -76,7 +76,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #9",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 50,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -116,7 +116,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #14",
       "status": "PASSED",
-      "durationMs": 13,
+      "durationMs": 15,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -124,7 +124,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #15",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -140,7 +140,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #17",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 15,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -172,7 +172,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #21",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 13,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -188,7 +188,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #23",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -196,7 +196,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #24",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 12,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -204,7 +204,7 @@
       "category": "Authentication",
       "name": "Verify Login credentials submission flow - Permutation #25",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 50,
       "details": "Standard login credentials processed. Profile session verified."
     },
     {
@@ -212,7 +212,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #26",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 7,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -220,7 +220,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #27",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -236,7 +236,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #29",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 5,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -244,7 +244,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #30",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -252,7 +252,7 @@
       "category": "Authentication",
       "name": "Verify Login credentials submission flow - Permutation #31",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 1,
       "details": "Standard login credentials processed. Profile session verified."
     },
     {
@@ -260,7 +260,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #32",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -268,7 +268,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #33",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 6,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -284,7 +284,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #35",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 6,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -292,7 +292,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #36",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 8,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -300,7 +300,7 @@
       "category": "Authentication",
       "name": "Verify Login credentials submission flow - Permutation #37",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 1,
       "details": "Standard login credentials processed. Profile session verified."
     },
     {
@@ -308,7 +308,7 @@
       "category": "Authentication",
       "name": "Verify form field rejection for malformed fields - Check #38",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 1,
       "details": "Valid HTML5 validators fired on form input fields. Reject hooks verified."
     },
     {
@@ -316,7 +316,7 @@
       "category": "Authentication",
       "name": "Verify Google OAuth button attributes render - Check #39",
       "status": "PASSED",
-      "durationMs": 2,
+      "durationMs": 11,
       "details": "Verified Google OAuth login button availability and text label matching."
     },
     {
@@ -332,7 +332,7 @@
       "category": "Navigation",
       "name": "Verify Navbar links routing - Transition to Home (Run #1)",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 1,
       "details": "Transition to home landing page complete. Canvas visual animation verified."
     },
     {
@@ -596,7 +596,7 @@
       "category": "Navigation",
       "name": "Verify Navbar links routing - Transition to Home (Run #34)",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 50,
       "details": "Transition to home landing page complete. Canvas visual animation verified."
     },
     {
@@ -668,7 +668,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #3",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 8,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -692,7 +692,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #6",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 4,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -716,7 +716,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #9",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -740,7 +740,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #12",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 13,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -764,7 +764,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #15",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -788,7 +788,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #18",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 6,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -812,7 +812,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #21",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 5,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -836,7 +836,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #24",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 6,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -860,7 +860,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #27",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -884,7 +884,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #30",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 5,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -908,7 +908,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #33",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 1,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -932,7 +932,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #36",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 1,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -956,7 +956,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #39",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 6,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -972,7 +972,7 @@
       "category": "Forms",
       "name": "Verify folder creation submission modal (Permutation #41)",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 50,
       "details": "Folder \"Corp_Web_Archive_41\" created and directory list successfully updated."
     },
     {
@@ -980,7 +980,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #42",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -1004,7 +1004,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #45",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 50,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -1028,7 +1028,7 @@
       "category": "Forms",
       "name": "Verify input field validation errors displayed - Field #48",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 6,
       "details": "HTML5 error state matching validated. Browser tooltips verify required constraints."
     },
     {
@@ -1052,7 +1052,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #1",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 50,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1060,7 +1060,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #2",
       "status": "PASSED",
-      "durationMs": 13,
+      "durationMs": 5,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1068,7 +1068,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #3",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 1,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1076,7 +1076,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #4",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1084,7 +1084,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #5",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 3,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1092,7 +1092,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #6",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 9,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1100,7 +1100,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #7",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1108,7 +1108,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #8",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1116,7 +1116,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #9",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1124,7 +1124,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #10",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 50,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1140,7 +1140,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #12",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 8,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1148,7 +1148,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #13",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 12,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1156,7 +1156,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #14",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 7,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1164,7 +1164,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #15",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1172,7 +1172,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #16",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 6,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1180,7 +1180,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #17",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 7,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1188,7 +1188,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #18",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 7,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1196,7 +1196,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #19",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 6,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1204,7 +1204,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #20",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 5,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1212,7 +1212,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #21",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 10,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1220,7 +1220,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #22",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 15,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1236,7 +1236,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #24",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1244,7 +1244,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #25",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 13,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1260,7 +1260,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #27",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1276,7 +1276,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #29",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1292,7 +1292,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #31",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 14,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1300,7 +1300,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #32",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 14,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1308,7 +1308,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #33",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 17,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1316,7 +1316,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #34",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 8,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1324,7 +1324,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #35",
       "status": "PASSED",
-      "durationMs": 19,
+      "durationMs": 7,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1332,7 +1332,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #36",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 13,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1340,7 +1340,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #37",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1348,7 +1348,7 @@
       "category": "Validation",
       "name": "Verify email parsing logic - Syntax parsing test #38",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 16,
       "details": "Neutralized illegal email formats. RFC compliance parser blocks invalid symbols."
     },
     {
@@ -1356,7 +1356,7 @@
       "category": "Validation",
       "name": "Verify password strength policies checks - Rule #39",
       "status": "PASSED",
-      "durationMs": 13,
+      "durationMs": 16,
       "details": "Policy rejects passwords below 8 characters or without special characters."
     },
     {
@@ -1364,7 +1364,7 @@
       "category": "Validation",
       "name": "Verify input boundaries - String length limit check #40",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 15,
       "details": "Validation bounds enforce string limits to prevent buffer memory injection attacks."
     },
     {
@@ -1372,7 +1372,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #1",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1380,7 +1380,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #2",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1388,7 +1388,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #3",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1412,7 +1412,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #6",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1420,7 +1420,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #7",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1428,7 +1428,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #8",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 16,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1436,7 +1436,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #9",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 16,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1444,7 +1444,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #10",
       "status": "PASSED",
-      "durationMs": 18,
+      "durationMs": 16,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1452,7 +1452,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #11",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 14,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1460,7 +1460,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #12",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 6,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1468,7 +1468,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #13",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 12,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1476,7 +1476,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #14",
       "status": "PASSED",
-      "durationMs": 5,
+      "durationMs": 14,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1484,7 +1484,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #15",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 13,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1492,7 +1492,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #16",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1508,7 +1508,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #18",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1516,7 +1516,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #19",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 14,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1524,7 +1524,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #20",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 18,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1532,7 +1532,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #21",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 7,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1540,7 +1540,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #22",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 14,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1548,7 +1548,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #23",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 13,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1564,7 +1564,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #25",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 14,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1572,7 +1572,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #26",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 11,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1580,7 +1580,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #27",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 8,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1588,7 +1588,7 @@
       "category": "API Integration",
       "name": "Verify Supabase database response times - Query listing #28",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 7,
       "details": "DB query resolved within 100ms. Results format satisfies the expected models."
     },
     {
@@ -1596,7 +1596,7 @@
       "category": "API Integration",
       "name": "Verify Supabase storage response status - Download request #29",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "Download endpoint returned status 200. Document data matches the original hashes."
     },
     {
@@ -1604,7 +1604,7 @@
       "category": "API Integration",
       "name": "Verify API token verification filtering - Case #30",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 12,
       "details": "Invalid/fake session tokens rejected on client-side state verification."
     },
     {
@@ -1612,7 +1612,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #1",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 2,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1620,7 +1620,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #2",
       "status": "PASSED",
-      "durationMs": 13,
+      "durationMs": 6,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1628,7 +1628,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #3",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 18,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1636,7 +1636,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #4",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 16,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1644,7 +1644,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #5",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 20,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1652,7 +1652,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #6",
       "status": "PASSED",
-      "durationMs": 20,
+      "durationMs": 12,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1660,7 +1660,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #7",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 8,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1668,7 +1668,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #8",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 6,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1676,7 +1676,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #9",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 7,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1684,7 +1684,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #10",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 8,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1692,7 +1692,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #11",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 5,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1700,7 +1700,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #12",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 8,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1708,7 +1708,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #13",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 13,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1716,7 +1716,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #14",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 14,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1732,7 +1732,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #16",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 18,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1740,7 +1740,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #17",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 14,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1748,7 +1748,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #18",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 14,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1756,7 +1756,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #19",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 50,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1764,7 +1764,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #20",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 7,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1780,7 +1780,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #22",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 14,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1788,7 +1788,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #23",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 12,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1796,7 +1796,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #24",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 22,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1804,7 +1804,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #25",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1812,7 +1812,7 @@
       "category": "Admin Panel",
       "name": "Verify tenant list display parameters - Tenant #26",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 16,
       "details": "Tenant detail dashboard loads successfully. Organization details match registry database."
     },
     {
@@ -1820,7 +1820,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #27",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1828,7 +1828,7 @@
       "category": "Admin Panel",
       "name": "Verify admin panel access constraints - Check #28",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 16,
       "details": "Unauthorized users redirected to login dashboard. Permissions strictly enforced."
     },
     {
@@ -1844,7 +1844,7 @@
       "category": "Admin Panel",
       "name": "Verify global audit policy toggle controls - Config Set #30",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 16,
       "details": "Toggle saves admin preferences to local configurations and synchronizes with API database."
     },
     {
@@ -1852,7 +1852,7 @@
       "category": "Security",
       "name": "Verify cross-tenant document security - IDOR prevention check #1",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "PostgreSQL Row Level Security prevents tenant A from accessing tenant B data."
     },
     {
@@ -1860,7 +1860,7 @@
       "category": "Security",
       "name": "Verify SQL Injection filter validations on inputs - Probe #2",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 16,
       "details": "Attempted inject block: ' UNION SELECT * FROM users -- Neutralized."
     },
     {
@@ -1876,7 +1876,7 @@
       "category": "Security",
       "name": "Verify cross-tenant document security - IDOR prevention check #4",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "PostgreSQL Row Level Security prevents tenant A from accessing tenant B data."
     },
     {
@@ -1892,7 +1892,7 @@
       "category": "Security",
       "name": "Verify XSS scripting attack neutralization - Payload #6",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 16,
       "details": "Attempted inject: <script>alert(1)</script> neutralized. Text escaped safely."
     },
     {
@@ -1900,7 +1900,7 @@
       "category": "Security",
       "name": "Verify cross-tenant document security - IDOR prevention check #7",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 16,
       "details": "PostgreSQL Row Level Security prevents tenant A from accessing tenant B data."
     },
     {
@@ -1908,7 +1908,7 @@
       "category": "Security",
       "name": "Verify SQL Injection filter validations on inputs - Probe #8",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 16,
       "details": "Attempted inject block: ' UNION SELECT * FROM users -- Neutralized."
     },
     {
@@ -1916,7 +1916,7 @@
       "category": "Security",
       "name": "Verify XSS scripting attack neutralization - Payload #9",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 16,
       "details": "Attempted inject: <script>alert(1)</script> neutralized. Text escaped safely."
     },
     {
@@ -1924,7 +1924,7 @@
       "category": "Security",
       "name": "Verify cross-tenant document security - IDOR prevention check #10",
       "status": "PASSED",
-      "durationMs": 6,
+      "durationMs": 16,
       "details": "PostgreSQL Row Level Security prevents tenant A from accessing tenant B data."
     },
     {
@@ -1932,7 +1932,7 @@
       "category": "Security",
       "name": "Verify SQL Injection filter validations on inputs - Probe #11",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 15,
       "details": "Attempted inject block: ' UNION SELECT * FROM users -- Neutralized."
     },
     {
@@ -1948,7 +1948,7 @@
       "category": "Security",
       "name": "Verify cross-tenant document security - IDOR prevention check #13",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 16,
       "details": "PostgreSQL Row Level Security prevents tenant A from accessing tenant B data."
     },
     {
@@ -1972,7 +1972,7 @@
       "category": "Security",
       "name": "Verify cross-tenant document security - IDOR prevention check #16",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "PostgreSQL Row Level Security prevents tenant A from accessing tenant B data."
     },
     {
@@ -1980,7 +1980,7 @@
       "category": "Security",
       "name": "Verify SQL Injection filter validations on inputs - Probe #17",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 16,
       "details": "Attempted inject block: ' UNION SELECT * FROM users -- Neutralized."
     },
     {
@@ -1996,7 +1996,7 @@
       "category": "Security",
       "name": "Verify cross-tenant document security - IDOR prevention check #19",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "PostgreSQL Row Level Security prevents tenant A from accessing tenant B data."
     },
     {
@@ -2004,7 +2004,7 @@
       "category": "Security",
       "name": "Verify SQL Injection filter validations on inputs - Probe #20",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 17,
       "details": "Attempted inject block: ' UNION SELECT * FROM users -- Neutralized."
     },
     {
@@ -2012,7 +2012,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #1",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 14,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2020,7 +2020,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #2",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 14,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2028,7 +2028,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #3",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 14,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2036,7 +2036,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #4",
       "status": "PASSED",
-      "durationMs": 18,
+      "durationMs": 13,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2044,7 +2044,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #5",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 7,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2052,7 +2052,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #6",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 13,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2060,7 +2060,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #7",
       "status": "PASSED",
-      "durationMs": 2,
+      "durationMs": 13,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2068,7 +2068,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #8",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 13,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2076,7 +2076,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #9",
       "status": "PASSED",
-      "durationMs": 10,
+      "durationMs": 14,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2084,7 +2084,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #10",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 14,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2092,7 +2092,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #11",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 7,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2100,7 +2100,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #12",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 14,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2108,7 +2108,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #13",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 13,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2116,7 +2116,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #14",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 13,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2124,7 +2124,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #15",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 6,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2132,7 +2132,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #16",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 13,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2140,7 +2140,7 @@
       "category": "Reports",
       "name": "Verify QA test run log exporter - Export test run #17",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "Test log converted to CSV/XLSX formats. Column definitions match audit logs."
     },
     {
@@ -2164,7 +2164,7 @@
       "category": "Reports",
       "name": "Verify document validation status reports output - Report #20",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 50,
       "details": "Document hashes output to reports matching Postgres database table."
     },
     {
@@ -2172,7 +2172,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #1",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 15,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2180,7 +2180,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #2",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 16,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2188,7 +2188,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #3",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2204,7 +2204,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #5",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2212,7 +2212,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #6",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 14,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2220,7 +2220,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #7",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 11,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2228,7 +2228,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #8",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 14,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2236,7 +2236,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #9",
       "status": "PASSED",
-      "durationMs": 1,
+      "durationMs": 15,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2244,7 +2244,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #10",
       "status": "PASSED",
-      "durationMs": 11,
+      "durationMs": 15,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2252,7 +2252,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #11",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 14,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2260,7 +2260,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #12",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 16,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2268,7 +2268,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #13",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 14,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2292,7 +2292,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #16",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 12,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2300,7 +2300,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #17",
       "status": "PASSED",
-      "durationMs": 50,
+      "durationMs": 15,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2308,7 +2308,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #18",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 3,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2316,7 +2316,7 @@
       "category": "User Management",
       "name": "Verify profile configuration settings update - Parameter Set #19",
       "status": "PASSED",
-      "durationMs": 16,
+      "durationMs": 15,
       "details": "User settings parameters updated and persisted in local browser storage."
     },
     {
@@ -2324,7 +2324,7 @@
       "category": "User Management",
       "name": "Verify user role toggle permission enforcement - Attempt #20",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 9,
       "details": "Toggled user role from Auditor to Standard. Access rules adjusted automatically."
     },
     {
@@ -2332,7 +2332,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #1",
       "status": "PASSED",
-      "durationMs": 17,
+      "durationMs": 14,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2348,7 +2348,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #3",
       "status": "PASSED",
-      "durationMs": 12,
+      "durationMs": 15,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2380,7 +2380,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #7",
       "status": "PASSED",
-      "durationMs": 10,
+      "durationMs": 15,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2396,7 +2396,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #9",
       "status": "PASSED",
-      "durationMs": 14,
+      "durationMs": 15,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2412,7 +2412,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #11",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 14,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2428,7 +2428,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #13",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 15,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2476,7 +2476,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #19",
       "status": "PASSED",
-      "durationMs": 8,
+      "durationMs": 14,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2508,7 +2508,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #23",
       "status": "PASSED",
-      "durationMs": 7,
+      "durationMs": 15,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2524,7 +2524,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #25",
       "status": "PASSED",
-      "durationMs": 9,
+      "durationMs": 14,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2540,7 +2540,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #27",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 14,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
@@ -2556,7 +2556,7 @@
       "category": "Regression",
       "name": "Verify UI responsiveness on mobile browser viewports - Run #29",
       "status": "PASSED",
-      "durationMs": 15,
+      "durationMs": 14,
       "details": "Responsive menu display and flex alignment verified down to 320px widths."
     },
     {
