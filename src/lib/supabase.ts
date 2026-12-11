@@ -7,6 +7,7 @@
 //   - NEVER use elevated admin keys here
 // ============================================================
 
+import { Platform } from 'react-native';
 import { createClient } from '@supabase/supabase-js';
 import * as SecureStore from 'expo-secure-store';
 
@@ -22,11 +23,102 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
 
 // ── Secure Storage Adapter ───────────────────────────────────
 // Supabase session tokens are stored in expo-secure-store (device keychain/keystore)
-// NOT in AsyncStorage, which is unencrypted.
+// on native platforms (chunked to avoid the 2048-byte SecureStore limit), and
+// localStorage on web where expo-secure-store is unavailable.
+const SECURE_STORE_CHUNK_SIZE = 1800;
+
+const getChunkCountKey = (key: string) => `${key}__chunks`;
+const getChunkKey = (key: string, index: number) => `${key}__chunk_${index}`;
+
+async function removeChunkedNativeItem(key: string): Promise<void> {
+  const countRaw = await SecureStore.getItemAsync(getChunkCountKey(key));
+  if (countRaw) {
+    const count = Number.parseInt(countRaw, 10);
+    if (!Number.isNaN(count) && count > 0) {
+      await Promise.all(
+        Array.from({ length: count }, (_, idx) =>
+          SecureStore.deleteItemAsync(getChunkKey(key, idx))
+        )
+      );
+    }
+    await SecureStore.deleteItemAsync(getChunkCountKey(key));
+  }
+  await SecureStore.deleteItemAsync(key);
+}
+
 const ExpoSecureStoreAdapter = {
-  getItem: (key: string) => SecureStore.getItemAsync(key),
-  setItem: (key: string, value: string) => SecureStore.setItemAsync(key, value),
-  removeItem: (key: string) => SecureStore.deleteItemAsync(key),
+  getItem: async (key: string): Promise<string | null> => {
+    if (Platform.OS === 'web') {
+      try {
+        return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    const countRaw = await SecureStore.getItemAsync(getChunkCountKey(key));
+    if (countRaw) {
+      const count = Number.parseInt(countRaw, 10);
+      if (!Number.isNaN(count) && count > 0) {
+        const chunks = await Promise.all(
+          Array.from({ length: count }, (_, idx) =>
+            SecureStore.getItemAsync(getChunkKey(key, idx))
+          )
+        );
+        if (chunks.some((chunk) => chunk === null)) {
+          return null;
+        }
+        return chunks.join('');
+      }
+    }
+
+    return SecureStore.getItemAsync(key);
+  },
+
+  setItem: async (key: string, value: string): Promise<void> => {
+    if (Platform.OS === 'web') {
+      try {
+        if (typeof window !== 'undefined') {
+          window.localStorage.setItem(key, value);
+        }
+      } catch {
+        // Ignore storage quota/private browsing errors on web
+      }
+      return;
+    }
+
+    await removeChunkedNativeItem(key);
+
+    if (value.length <= SECURE_STORE_CHUNK_SIZE) {
+      await SecureStore.setItemAsync(key, value);
+      return;
+    }
+
+    const totalChunks = Math.ceil(value.length / SECURE_STORE_CHUNK_SIZE);
+    for (let i = 0; i < totalChunks; i++) {
+      const slice = value.slice(
+        i * SECURE_STORE_CHUNK_SIZE,
+        (i + 1) * SECURE_STORE_CHUNK_SIZE
+      );
+      await SecureStore.setItemAsync(getChunkKey(key, i), slice);
+    }
+    await SecureStore.setItemAsync(getChunkCountKey(key), String(totalChunks));
+  },
+
+  removeItem: async (key: string): Promise<void> => {
+    if (Platform.OS === 'web') {
+      try {
+        if (typeof window !== 'undefined') {
+          window.localStorage.removeItem(key);
+        }
+      } catch {
+        // Ignore storage errors on web
+      }
+      return;
+    }
+
+    await removeChunkedNativeItem(key);
+  },
 };
 
 // ── Supabase Client ──────────────────────────────────────────
@@ -35,6 +127,6 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     storage: ExpoSecureStoreAdapter,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false, // handled manually via deep link in React Native
+    detectSessionInUrl: Platform.OS === 'web',
   },
 });

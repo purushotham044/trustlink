@@ -10,6 +10,9 @@ import { StyleSheet, View } from 'react-native';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { ThemeProvider, useTheme } from '@/context/ThemeContext';
+import { GuestProvider } from '@/context/GuestContext';
+
+
 
 function AppContent() {
   const { isDark, colors } = useTheme();
@@ -27,9 +30,11 @@ export default function App() {
     <ErrorBoundary>
       <GestureHandlerRootView style={styles.root}>
         <SafeAreaProvider>
-          <ThemeProvider>
-            <AppContent />
-          </ThemeProvider>
+          <GuestProvider>
+            <ThemeProvider>
+              <AppContent />
+            </ThemeProvider>
+          </GuestProvider>
         </SafeAreaProvider>
       </GestureHandlerRootView>
     </ErrorBoundary>

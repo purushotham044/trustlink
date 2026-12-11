@@ -6,14 +6,9 @@
 // ============================================================
 
 import React, { useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ActivityIndicator,
-  ViewStyle,
-  TextStyle,
-} from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator, ViewStyle, TextStyle, TouchableOpacity } from 'react-native';
+import { useGuest } from '@/context/GuestContext';
+
 import { COLORS, TYPOGRAPHY, SPACING } from '@/constants';
 
 interface SplashScreenProps {
@@ -23,9 +18,16 @@ interface SplashScreenProps {
 }
 
 export function SplashScreen({ onReady, initialized, isAuthenticated }: SplashScreenProps) {
+  const { enterGuestMode } = useGuest();
+
+  const handleSkip = () => {
+    enterGuestMode();
+    // Mark as unauthenticated but skip auth flow
+    onReady(false);
+  };
+
   useEffect(() => {
     if (initialized) {
-      // Small delay for polish
       const timer = setTimeout(() => {
         onReady(isAuthenticated);
       }, 600);
@@ -51,6 +53,10 @@ export function SplashScreen({ onReady, initialized, isAuthenticated }: SplashSc
         <ActivityIndicator size="small" color={COLORS.primary} />
         <Text style={styles.loadingText}>Verifying session...</Text>
       </View>
+
+      <TouchableOpacity style={styles.skipButton} onPress={handleSkip}>
+        <Text style={styles.skipButtonText}>Continue as Guest</Text>
+      </TouchableOpacity>
 
       {/* Bottom decoration */}
       <View style={styles.footer}>
@@ -123,6 +129,19 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: TYPOGRAPHY.sm,
     color: COLORS.textMuted,
+  } as TextStyle,
+
+  skipButton: {
+    marginTop: SPACING.lg,
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.md,
+    backgroundColor: COLORS.primary,
+    borderRadius: 4,
+  } as ViewStyle,
+  skipButtonText: {
+    color: COLORS.surface,
+    fontSize: TYPOGRAPHY.sm,
+    fontWeight: TYPOGRAPHY.bold,
   } as TextStyle,
 
   footer: {

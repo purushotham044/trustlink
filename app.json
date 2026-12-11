@@ -43,7 +43,11 @@
             "usesCleartextTraffic": false
           }
         }
-      ]
+      ],
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-font"
     ],
     "extra": {
       "eas": {

@@ -8,6 +8,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { decode } from 'base64-arraybuffer';
 import { ethers } from 'ethers';
 import { integrityService } from './integrityService';
+import { readFileAsArrayBuffer } from '@/lib/crypto';
 
 export const documentService = {
   /**
@@ -115,10 +116,7 @@ export const documentService = {
 
     // Step 1: Read & Hash
     reportProgress(1, 'Computing cryptographic SHA-256 fingerprint...');
-    const base64Content = await FileSystem.readAsStringAsync(fileUri, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
-    const arrayBuffer = decode(base64Content);
+    const arrayBuffer = await readFileAsArrayBuffer(fileUri);
     const fileSize = arrayBuffer.byteLength;
 
     if (fileSize > 50 * 1024 * 1024) {

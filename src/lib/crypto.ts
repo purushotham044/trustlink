@@ -11,6 +11,84 @@ import { decode } from 'base64-arraybuffer';
 import { ethers } from 'ethers';
 
 /**
+ * Reads a local file URI (file:// or content://) using React Native's
+ * native XMLHttpRequest blob handler.
+ *
+ * In React Native Android, BlobModule explicitly registers a UriHandler for
+ * `!isRemote && responseType == 'blob'` which opens files directly via
+ * Android's ContentResolver, completely bypassing ExponentFileSystem's
+ * sandbox check that throws "Location ... isn't readable" on Expo Go.
+ */
+function readUriAsBlob(uri: string): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.onload = () => {
+      if (xhr.response) {
+        resolve(xhr.response as Blob);
+      } else {
+        reject(new Error(`Empty response for file URI: ${uri}`));
+      }
+    };
+    xhr.onerror = () => {
+      reject(new Error(`Failed to load file via XHR: ${uri}`));
+    };
+    xhr.responseType = 'blob';
+    xhr.open('GET', uri, true);
+    xhr.send(null);
+  });
+}
+
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string') {
+        const base64 = reader.result.includes(',')
+          ? reader.result.split(',')[1]
+          : reader.result;
+        resolve(base64);
+      } else {
+        reject(new Error('FileReader did not produce string output'));
+      }
+    };
+    reader.onerror = () => reject(new Error('FileReader failed to read blob'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+/**
+ * Reads a local file URI (from DocumentPicker, cache, etc.) into a Base64 string.
+ *
+ * Uses React Native's native XHR blob handler first to avoid ExponentFileSystem
+ * Android sandbox restrictions, with fallback to FileSystem.readAsStringAsync.
+ */
+export async function readFileAsBase64(fileUri: string): Promise<string> {
+  try {
+    const blob = await readUriAsBlob(fileUri);
+    return await blobToBase64(blob);
+  } catch (xhrErr) {
+    // Fallback: FileSystem.readAsStringAsync
+    try {
+      return await FileSystem.readAsStringAsync(fileUri, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+    } catch (fsErr) {
+      throw new Error(
+        `Failed to read file: ${(xhrErr as Error)?.message || (fsErr as Error)?.message}`
+      );
+    }
+  }
+}
+
+/**
+ * Reads a local file URI into an ArrayBuffer.
+ */
+export async function readFileAsArrayBuffer(fileUri: string): Promise<ArrayBuffer> {
+  const base64Content = await readFileAsBase64(fileUri);
+  return decode(base64Content);
+}
+
+/**
  * Compute SHA-256 of a file at the given URI.
  *
  * Reads file bytes into an ArrayBuffer and computes exact NIST SHA-256.
@@ -20,33 +98,12 @@ import { ethers } from 'ethers';
  * @returns 64-character lowercase hex digest
  */
 export async function computeFileSha256(fileUri: string): Promise<string> {
-  try {
-    const base64Content = await FileSystem.readAsStringAsync(fileUri, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
-
-    const arrayBuffer = decode(base64Content);
-    const uint8Array = new Uint8Array(arrayBuffer);
-    
-    // Compute deterministic SHA-256 via ethers.js binary hasher
-    const hashWith0x = ethers.sha256(uint8Array);
-    return hashWith0x.replace('0x', '').toLowerCase();
-  } catch (err) {
-    // Fallback: direct expo-crypto digest if string
-    try {
-      const content = await FileSystem.readAsStringAsync(fileUri, {
-        encoding: FileSystem.EncodingType.UTF8,
-      });
-      const digest = await Crypto.digestStringAsync(
-        Crypto.CryptoDigestAlgorithm.SHA256,
-        content,
-        { encoding: Crypto.CryptoEncoding.HEX }
-      );
-      return digest.toLowerCase();
-    } catch (e) {
-      throw new Error(`Failed to compute cryptographic hash: ${(err as Error).message}`);
-    }
-  }
+  const arrayBuffer = await readFileAsArrayBuffer(fileUri);
+  const uint8Array = new Uint8Array(arrayBuffer);
+  
+  // Compute deterministic SHA-256 via ethers.js binary hasher
+  const hashWith0x = ethers.sha256(uint8Array);
+  return hashWith0x.replace('0x', '').toLowerCase();
 }
 
 /**

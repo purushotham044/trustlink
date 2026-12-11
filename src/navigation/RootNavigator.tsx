@@ -12,9 +12,11 @@ import { useTheme } from '@/context/ThemeContext';
 import { SplashScreen } from '@/screens/auth/SplashScreen';
 import { AuthNavigator } from './AuthNavigator';
 import { MainNavigator } from './MainNavigator';
+import { useGuest } from '@/context/GuestContext';
 
 export function RootNavigator() {
   const { user, initialized } = useAuth();
+  const { isGuest } = useGuest();
   const { colors, isDark } = useTheme();
   const [splashDone, setSplashDone] = useState(false);
 
@@ -46,7 +48,7 @@ export function RootNavigator() {
     );
   }
 
-  const isAuthenticated = !!user;
+  const isAuthenticated = !!user || isGuest;
 
   return (
     <NavigationContainer theme={navTheme}>

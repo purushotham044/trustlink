@@ -19,6 +19,8 @@ import { Button } from '@/components/common/Button';
 import { TextInput } from '@/components/common/TextInput';
 import { ErrorBanner } from '@/components/common/ErrorBanner';
 import { useAuth } from '@/hooks/useAuth';
+import { useGuest } from '@/context/GuestContext';
+import { normalizePhoneNumber } from '@/services/authService';
 
 interface LoginScreenProps {
   onNavigateToRegister: () => void;
@@ -36,6 +38,7 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
     signInWithGoogle,
     loading,
   } = useAuth();
+  const { enterGuestMode } = useGuest();
 
   const [authMode, setAuthMode] = useState<AuthMode>('PHONE_OTP');
   const [phone, setPhone] = useState('');
@@ -85,18 +88,19 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
     setError(null);
     setSuccessMessage(null);
 
-    const cleanPhone = phone.trim();
+    const cleanPhone = normalizePhoneNumber(phone);
     if (!cleanPhone) {
       setError('Please enter your mobile phone number.');
       return;
     }
-    if (!cleanPhone.startsWith('+')) {
-      setError('Please include your country code starting with "+" (e.g., +1234567890 or +919876543210).');
+    if (!/^\+[1-9]\d{6,14}$/.test(cleanPhone)) {
+      setError('Please enter a valid international number with country code (e.g., +12345678900 or +919876543210).');
       return;
     }
 
     const result = await sendPhoneOtp(cleanPhone);
     if (result.success) {
+      setPhone(cleanPhone);
       setOtpSent(true);
       setResendCountdown(60);
       setSuccessMessage(`A 6-digit verification code was sent via SMS to ${cleanPhone}`);
@@ -108,10 +112,10 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
   const handleVerifyPhoneOtp = async () => {
     setError(null);
 
-    const cleanPhone = phone.trim();
+    const cleanPhone = normalizePhoneNumber(phone);
     const cleanOtp = otpCode.trim();
 
-    if (!cleanOtp) {
+    if (cleanOtp.length < 6) {
       setError('Please enter the 6-digit verification OTP.');
       return;
     }
@@ -131,6 +135,10 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
       setError('Please enter your email address to receive an OTP.');
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
 
     const result = await sendEmailOtp(cleanEmail);
     if (result.success) {
@@ -148,7 +156,7 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
     const cleanEmail = email.trim();
     const cleanOtp = otpCode.trim();
 
-    if (!cleanOtp) {
+    if (cleanOtp.length < 6) {
       setError('Please enter the 6-digit verification OTP.');
       return;
     }
@@ -165,6 +173,10 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
     const cleanEmail = email.trim();
     if (!cleanEmail) {
       setError('Please enter your email address.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.');
       return;
     }
     if (!password) {
@@ -184,6 +196,11 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
     if (!result.success && result.error !== 'Sign-in was cancelled') {
       setError(formatAuthError(result.error ?? 'Google sign-in failed.'));
     }
+  };
+
+  const handleGuestLogin = () => {
+    setError(null);
+    enterGuestMode();
   };
 
   const resetOtpState = () => {
@@ -500,6 +517,18 @@ export function LoginScreen({ onNavigateToRegister }: LoginScreenProps) {
             <MaterialCommunityIcons name="google" size={18} color="#EA4335" />
             <Text style={styles.googleText}>Continue with Google</Text>
           </TouchableOpacity>
+
+          {/* Guest Login Button */}
+          <TouchableOpacity
+            style={styles.guestButton}
+            onPress={handleGuestLogin}
+            disabled={loading}
+            activeOpacity={0.75}
+            testID="guest-login-button"
+          >
+            <Feather name="user" size={17} color={COLORS.primary} />
+            <Text style={styles.guestText}>Continue as Guest</Text>
+          </TouchableOpacity>
         </View>
 
         {/* Footer */}
@@ -705,6 +734,24 @@ const styles = StyleSheet.create({
     fontSize: TYPOGRAPHY.sm,
     color: COLORS.textPrimary,
     fontWeight: TYPOGRAPHY.medium,
+  },
+  guestButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: SPACING.sm,
+    backgroundColor: COLORS.primaryMuted,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.lg,
+    marginTop: SPACING.sm,
+  },
+  guestText: {
+    fontSize: TYPOGRAPHY.sm,
+    color: COLORS.primary,
+    fontWeight: TYPOGRAPHY.semibold,
   },
   footer: {
     flexDirection: 'row',

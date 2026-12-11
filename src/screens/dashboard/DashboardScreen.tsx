@@ -59,10 +59,14 @@ export function DashboardScreen({ navigation }: any) {
     isComplete: false,
   });
 
-  const displayName = profile?.full_name ?? user?.email?.split('@')[0] ?? 'User';
+  const displayName = profile?.full_name ?? user?.email?.split('@')[0] ?? 'Guest';
 
   const loadDashboardData = async () => {
-    if (!user) return;
+    if (!user) {
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
 
     try {
       // 1. Fetch total documents count

@@ -8,6 +8,7 @@
 // Automatically records user security audit logs to PostgreSQL.
 // ============================================================
 
+import { Platform } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { makeRedirectUri } from 'expo-auth-session';
 import { supabase } from '@/lib/supabase';
@@ -23,7 +24,81 @@ export interface AuthResult {
   error?: string;
 }
 
-// ── Helper: Audit Event Logging ───────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────
+
+export function normalizePhoneNumber(phone: string): string {
+  return phone.trim().replace(/[\s()-]/g, '');
+}
+
+function formatAuthServiceError(err: unknown, fallback: string): string {
+  const errObj = err as { message?: string; status?: number; code?: string } | null;
+  const rawMessage =
+    typeof err === 'string'
+      ? err
+      : errObj?.message || '';
+  const status = errObj?.status;
+  const code = errObj?.code;
+  const lower = rawMessage.toLowerCase();
+
+  if (
+    status === 504 ||
+    lower.includes('gateway timeout') ||
+    lower.includes('upstream request timeout')
+  ) {
+    return 'Email service timed out (504). Check your Supabase SMTP settings or enable email auto-confirm in Supabase Auth.';
+  }
+
+  if (
+    code === 'sms_send_failed' ||
+    lower.includes('trial account has expired') ||
+    lower.includes('twilio.com/docs/errors/20003')
+  ) {
+    return 'SMS OTP is unavailable because the connected Twilio trial account has expired. Upgrade Twilio in Supabase Auth or use Email/Password or Guest mode.';
+  }
+
+  if (code === 'otp_disabled' || lower.includes('signups not allowed for otp')) {
+    return 'OTP sign-in for new users is disabled in Supabase Auth settings.';
+  }
+
+  if (
+    lower.includes('network request failed') ||
+    lower.includes('failed to fetch') ||
+    lower.includes('networkerror')
+  ) {
+    return 'Network error: Unable to reach Supabase Auth. Check your internet connection.';
+  }
+
+  if (!rawMessage || rawMessage === '{}') {
+    return fallback;
+  }
+
+  return rawMessage;
+}
+
+function parseOAuthCallbackParams(callbackUrl: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  const hashIndex = callbackUrl.indexOf('#');
+  const queryIndex = callbackUrl.indexOf('?');
+
+  const extractSegment = (segment: string) => {
+    if (!segment) return;
+    const searchParams = new URLSearchParams(segment);
+    searchParams.forEach((value, key) => {
+      result[key] = value;
+    });
+  };
+
+  if (queryIndex !== -1) {
+    const queryEnd = hashIndex > queryIndex ? hashIndex : callbackUrl.length;
+    extractSegment(callbackUrl.slice(queryIndex + 1, queryEnd));
+  }
+
+  if (hashIndex !== -1) {
+    extractSegment(callbackUrl.slice(hashIndex + 1));
+  }
+
+  return result;
+}
 
 async function logAuthAudit(action: 'USER_LOGIN' | 'USER_LOGOUT' | 'USER_REGISTERED', userId?: string, metadata?: Record<string, unknown>) {
   try {
@@ -35,7 +110,7 @@ async function logAuthAudit(action: 'USER_LOGIN' | 'USER_LOGOUT' | 'USER_REGISTE
       action,
       metadata: metadata || {},
     });
-  } catch (e) {
+  } catch {
     // Non-blocking
   }
 }
@@ -46,43 +121,51 @@ async function logAuthAudit(action: 'USER_LOGIN' | 'USER_LOGOUT' | 'USER_REGISTE
  * Sends a 6-digit OTP code to the given email address.
  */
 export async function sendEmailOtp(email: string): Promise<AuthResult> {
-  const cleanEmail = email.trim().toLowerCase();
-  const { error } = await supabase.auth.signInWithOtp({
-    email: cleanEmail,
-    options: {
-      shouldCreateUser: true,
-    },
-  });
+  try {
+    const cleanEmail = email.trim().toLowerCase();
+    const { error } = await supabase.auth.signInWithOtp({
+      email: cleanEmail,
+      options: {
+        shouldCreateUser: true,
+      },
+    });
 
-  if (error) {
-    return { success: false, error: error.message };
+    if (error) {
+      return { success: false, error: formatAuthServiceError(error, 'Failed to send verification code.') };
+    }
+
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: formatAuthServiceError(err, 'Failed to send verification code.') };
   }
-
-  return { success: true };
 }
 
 /**
  * Verifies a 6-digit email OTP code and establishes an authenticated session.
  */
 export async function verifyEmailOtp(email: string, token: string): Promise<AuthResult> {
-  const cleanEmail = email.trim().toLowerCase();
-  const cleanToken = token.trim();
+  try {
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanToken = token.trim();
 
-  const { data, error } = await supabase.auth.verifyOtp({
-    email: cleanEmail,
-    token: cleanToken,
-    type: 'email',
-  });
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: cleanEmail,
+      token: cleanToken,
+      type: 'email',
+    });
 
-  if (error) {
-    return { success: false, error: error.message };
+    if (error) {
+      return { success: false, error: formatAuthServiceError(error, 'Verification failed. Please check the code.') };
+    }
+
+    if (data?.user?.id) {
+      await logAuthAudit('USER_LOGIN', data.user.id, { method: 'email_otp', email: cleanEmail });
+    }
+
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: formatAuthServiceError(err, 'Verification failed. Please check the code.') };
   }
-
-  if (data?.user?.id) {
-    await logAuthAudit('USER_LOGIN', data.user.id, { method: 'email_otp', email: cleanEmail });
-  }
-
-  return { success: true };
 }
 
 /**
@@ -90,43 +173,51 @@ export async function verifyEmailOtp(email: string, token: string): Promise<Auth
  * Phone number must be in international E.164 format (e.g., +919876543210, +12025550123).
  */
 export async function sendPhoneOtp(phone: string): Promise<AuthResult> {
-  const cleanPhone = phone.trim();
-  const { error } = await supabase.auth.signInWithOtp({
-    phone: cleanPhone,
-    options: {
-      shouldCreateUser: true,
-    },
-  });
+  try {
+    const cleanPhone = normalizePhoneNumber(phone);
+    const { error } = await supabase.auth.signInWithOtp({
+      phone: cleanPhone,
+      options: {
+        shouldCreateUser: true,
+      },
+    });
 
-  if (error) {
-    return { success: false, error: error.message };
+    if (error) {
+      return { success: false, error: formatAuthServiceError(error, 'Failed to send SMS verification code.') };
+    }
+
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: formatAuthServiceError(err, 'Failed to send SMS verification code.') };
   }
-
-  return { success: true };
 }
 
 /**
  * Verifies a 6-digit SMS OTP code sent via Twilio and establishes an authenticated session.
  */
 export async function verifyPhoneOtp(phone: string, token: string): Promise<AuthResult> {
-  const cleanPhone = phone.trim();
-  const cleanToken = token.trim();
+  try {
+    const cleanPhone = normalizePhoneNumber(phone);
+    const cleanToken = token.trim();
 
-  const { data, error } = await supabase.auth.verifyOtp({
-    phone: cleanPhone,
-    token: cleanToken,
-    type: 'sms',
-  });
+    const { data, error } = await supabase.auth.verifyOtp({
+      phone: cleanPhone,
+      token: cleanToken,
+      type: 'sms',
+    });
 
-  if (error) {
-    return { success: false, error: error.message };
+    if (error) {
+      return { success: false, error: formatAuthServiceError(error, 'Verification failed. Please check the SMS code.') };
+    }
+
+    if (data?.user?.id) {
+      await logAuthAudit('USER_LOGIN', data.user.id, { method: 'phone_otp', phone: cleanPhone });
+    }
+
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: formatAuthServiceError(err, 'Verification failed. Please check the SMS code.') };
   }
-
-  if (data?.user?.id) {
-    await logAuthAudit('USER_LOGIN', data.user.id, { method: 'phone_otp', phone: cleanPhone });
-  }
-
-  return { success: true };
 }
 
 // ── Email & Password Authentication ───────────────────────────
@@ -139,26 +230,30 @@ export async function signUpWithEmail(
   password: string,
   fullName: string
 ): Promise<AuthResult> {
-  const cleanEmail = email.trim().toLowerCase();
-  const { data, error } = await supabase.auth.signUp({
-    email: cleanEmail,
-    password,
-    options: {
-      data: {
-        full_name: fullName.trim(),
+  try {
+    const cleanEmail = email.trim().toLowerCase();
+    const { data, error } = await supabase.auth.signUp({
+      email: cleanEmail,
+      password,
+      options: {
+        data: {
+          full_name: fullName.trim(),
+        },
       },
-    },
-  });
+    });
 
-  if (error) {
-    return { success: false, error: error.message };
+    if (error) {
+      return { success: false, error: formatAuthServiceError(error, 'Registration failed. Please try again.') };
+    }
+
+    if (data?.user?.id) {
+      await logAuthAudit('USER_REGISTERED', data.user.id, { email: cleanEmail, full_name: fullName.trim() });
+    }
+
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: formatAuthServiceError(err, 'Registration failed. Please try again.') };
   }
-
-  if (data?.user?.id) {
-    await logAuthAudit('USER_REGISTERED', data.user.id, { email: cleanEmail, full_name: fullName.trim() });
-  }
-
-  return { success: true };
 }
 
 /**
@@ -168,21 +263,25 @@ export async function signInWithEmail(
   email: string,
   password: string
 ): Promise<AuthResult> {
-  const cleanEmail = email.trim().toLowerCase();
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: cleanEmail,
-    password,
-  });
+  try {
+    const cleanEmail = email.trim().toLowerCase();
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: cleanEmail,
+      password,
+    });
 
-  if (error) {
-    return { success: false, error: error.message };
+    if (error) {
+      return { success: false, error: formatAuthServiceError(error, 'Sign-in failed. Please verify your credentials.') };
+    }
+
+    if (data?.user?.id) {
+      await logAuthAudit('USER_LOGIN', data.user.id, { method: 'email_password', email: cleanEmail });
+    }
+
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: formatAuthServiceError(err, 'Sign-in failed. Please verify your credentials.') };
   }
-
-  if (data?.user?.id) {
-    await logAuthAudit('USER_LOGIN', data.user.id, { method: 'email_password', email: cleanEmail });
-  }
-
-  return { success: true };
 }
 
 // ── Google OAuth ──────────────────────────────────────────────
@@ -191,70 +290,102 @@ export async function signInWithEmail(
  * Initiate Google OAuth via Supabase.
  */
 export async function signInWithGoogle(): Promise<AuthResult> {
-  const redirectUri = makeRedirectUri({
-    scheme: 'trustlink',
-    path: 'auth/callback',
-  });
+  try {
+    const redirectUri =
+      Platform.OS === 'web' && typeof window !== 'undefined'
+        ? `${window.location.origin}/auth/callback`
+        : makeRedirectUri({
+            scheme: 'trustlink',
+            path: 'auth/callback',
+          });
 
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: redirectUri,
-      skipBrowserRedirect: true,
-    },
-  });
-
-  if (error || !data.url) {
-    return { success: false, error: error?.message ?? 'Failed to initiate Google sign-in' };
-  }
-
-  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectUri);
-
-  if (result.type === 'success' && result.url) {
-    const url = new URL(result.url);
-    const params = new URLSearchParams(url.hash.substring(1));
-    const accessToken = params.get('access_token');
-    const refreshToken = params.get('refresh_token');
-
-    if (accessToken && refreshToken) {
-      const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
-        access_token: accessToken,
-        refresh_token: refreshToken,
+    if (Platform.OS === 'web') {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: redirectUri,
+          queryParams: {
+            prompt: 'select_account',
+          },
+        },
       });
-      if (sessionError) {
-        return { success: false, error: sessionError.message };
+
+      if (error) {
+        return { success: false, error: formatAuthServiceError(error, 'Failed to initiate Google sign-in') };
       }
-      if (sessionData?.user?.id) {
-        await logAuthAudit('USER_LOGIN', sessionData.user.id, { method: 'google_oauth' });
-      }
+
       return { success: true };
     }
 
-    const qParams = url.searchParams;
-    const qAccessToken = qParams.get('access_token');
-    const qRefreshToken = qParams.get('refresh_token');
-    if (qAccessToken && qRefreshToken) {
-      const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
-        access_token: qAccessToken,
-        refresh_token: qRefreshToken,
-      });
-      if (sessionError) {
-        return { success: false, error: sessionError.message };
-      }
-      if (sessionData?.user?.id) {
-        await logAuthAudit('USER_LOGIN', sessionData.user.id, { method: 'google_oauth' });
-      }
-      return { success: true };
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: redirectUri,
+        skipBrowserRedirect: true,
+        queryParams: {
+          prompt: 'select_account',
+        },
+      },
+    });
+
+    if (error || !data?.url) {
+      return { success: false, error: formatAuthServiceError(error, 'Failed to initiate Google sign-in') };
     }
 
-    return { success: false, error: 'OAuth callback did not return tokens' };
-  }
+    const result = await WebBrowser.openAuthSessionAsync(data.url, redirectUri);
 
-  if (result.type === 'cancel' || result.type === 'dismiss') {
-    return { success: false, error: 'Sign-in was cancelled' };
-  }
+    if (result.type === 'success' && result.url) {
+      const params = parseOAuthCallbackParams(result.url);
 
-  return { success: false, error: 'Google sign-in failed' };
+      if (params.error || params.error_description) {
+        return {
+          success: false,
+          error: params.error_description || params.error || 'Google sign-in failed.',
+        };
+      }
+
+      if (params.code) {
+        const { data: sessionData, error: exchangeError } = await supabase.auth.exchangeCodeForSession(params.code);
+        if (exchangeError) {
+          return { success: false, error: formatAuthServiceError(exchangeError, 'Failed to exchange OAuth code.') };
+        }
+        if (sessionData?.user?.id) {
+          await logAuthAudit('USER_LOGIN', sessionData.user.id, { method: 'google_oauth' });
+        }
+        return { success: true };
+      }
+
+      const accessToken = params.access_token;
+      const refreshToken = params.refresh_token;
+
+      if (accessToken && refreshToken) {
+        const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+        });
+        if (sessionError) {
+          return { success: false, error: formatAuthServiceError(sessionError, 'Failed to establish session.') };
+        }
+        if (sessionData?.user?.id) {
+          await logAuthAudit('USER_LOGIN', sessionData.user.id, { method: 'google_oauth' });
+        }
+        return { success: true };
+      }
+
+      return {
+        success: false,
+        error: `OAuth callback did not return tokens or code. Ensure "${redirectUri}" is added to Supabase Auth Redirect URLs.`,
+      };
+    }
+
+    if (result.type === 'cancel' || result.type === 'dismiss') {
+      return { success: false, error: 'Sign-in was cancelled' };
+    }
+
+    return { success: false, error: 'Google sign-in failed' };
+  } catch (err) {
+    return { success: false, error: formatAuthServiceError(err, 'Google sign-in failed') };
+  }
 }
 
 // ── Session ───────────────────────────────────────────────────

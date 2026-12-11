@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { TYPOGRAPHY, SPACING, RADIUS } from '@/constants';
 import { useAuth } from '@/hooks/useAuth';
+import { useGuest } from '@/context/GuestContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Button } from '@/components/common/Button';
 import { HowItWorksModal } from '@/components/common/HowItWorksModal';
@@ -21,14 +22,27 @@ import { HowItWorksModal } from '@/components/common/HowItWorksModal';
 export function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const { user, profile, signOut } = useAuth();
+  const { isGuest, exitGuestMode } = useGuest();
   const { theme, isDark, colors, toggleTheme } = useTheme();
   const [explainerVisible, setExplainerVisible] = useState(false);
 
-  const displayName = profile?.full_name ?? user?.email?.split('@')[0] ?? 'User';
-  const email = user?.email ?? '—';
+  const isGuestSession = isGuest && !user;
+  const displayName = isGuestSession
+    ? 'Guest User'
+    : (profile?.full_name ?? user?.email?.split('@')[0] ?? 'User');
+  const email = isGuestSession ? 'Guest session (local preview)' : (user?.email ?? '—');
   const memberDate = user?.created_at
     ? new Date(user.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
     : '—';
+
+  const handleSignOut = async () => {
+    if (isGuest) {
+      exitGuestMode();
+    }
+    if (user) {
+      await signOut();
+    }
+  };
 
   return (
     <ScrollView
@@ -44,9 +58,11 @@ export function ProfileScreen() {
         <Text style={[styles.name, { color: colors.textPrimary }]}>{displayName}</Text>
         <Text style={[styles.email, { color: colors.textMuted }]}>{email}</Text>
 
-        <View style={[styles.badge, { backgroundColor: colors.successMuted }]}>
-          <Feather name="check" size={12} color={colors.success} />
-          <Text style={[styles.badgeText, { color: colors.success }]}>Authenticated Session</Text>
+        <View style={[styles.badge, { backgroundColor: isGuestSession ? colors.warningMuted : colors.successMuted }]}>
+          <Feather name={isGuestSession ? 'user' : 'check'} size={12} color={isGuestSession ? colors.warning : colors.success} />
+          <Text style={[styles.badgeText, { color: isGuestSession ? colors.warning : colors.success }]}>
+            {isGuestSession ? 'Guest Session' : 'Authenticated Session'}
+          </Text>
         </View>
       </View>
 
@@ -132,7 +148,11 @@ export function ProfileScreen() {
         <View style={styles.row}>
           <Text style={[styles.rowLabel, { color: colors.textSecondary }]}>Authentication</Text>
           <Text style={[styles.rowValue, { color: colors.textPrimary }]}>
-            {user?.app_metadata?.provider === 'google' ? 'Google OAuth 2.0' : 'Email + Password'}
+            {isGuestSession
+              ? 'Guest Access'
+              : user?.app_metadata?.provider === 'google'
+                ? 'Google OAuth 2.0'
+                : 'Email + Password'}
           </Text>
         </View>
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
@@ -158,8 +178,8 @@ export function ProfileScreen() {
       {/* Sign Out Button */}
       <View style={styles.actionContainer}>
         <Button
-          label="Sign Out"
-          onPress={signOut}
+          label={isGuestSession ? 'Exit Guest Mode' : 'Sign Out'}
+          onPress={handleSignOut}
           variant="danger"
           fullWidth
         />
